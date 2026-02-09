@@ -1,0 +1,14 @@
+cmake_minimum_required(VERSION 4.2.3)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+set(CMAKE_CXX_FLAGS "-std=c++20 -Wall -Wextra -Werror")
+set(CMAKE_CXX_FLAGS_DEBUG "-ggdb3")
+
+project(nanotekspice)
+
+add_library(core
+    src/nts.cpp
+)
+target_include_directories(core PUBLIC include)
+
+add_executable(${PROJECT_NAME} src/main.cpp)
+target_link_libraries(${PROJECT_NAME} PRIVATE core)
