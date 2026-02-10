@@ -7,9 +7,12 @@
 
 #include "NanoTekSpice.hpp"
 #include "Parser.hpp"
+#include "Shell.hpp"
 
 int nts::ntsBegin(std::string filePath)
 {
     nts::Parser::parseConfigFile(filePath);
-    return SUCCESS; // nts::Shell::shellLoop()
+    NanoTekSpice tmp;
+    nts::Shell shell = nts::Shell(tmp);
+    return shell.MainShellLoop();
 }

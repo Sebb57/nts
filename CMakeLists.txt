@@ -9,6 +9,7 @@ add_library(core
     src/NanoTekSpice.cpp
     src/AComponent.cpp
     src/parser/Parser.cpp
+    src/shell.cpp
 )
 target_include_directories(core PUBLIC include)
 
