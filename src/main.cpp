@@ -6,8 +6,28 @@
 */
 
 #include "NanoTekSpice.hpp"
+#include <iostream>
 
-int main()
+static bool help(std::string arg)
 {
-    return nts::ntsBegin();
+    if (arg != "-h" && arg != "--help")
+        return false;
+    std::cout << "Usage:" << std::endl;
+    std::cout << "\t./nanotekspice <configuration_file>" << std::endl;
+    return true;
+}
+
+int main(const int ac, const char * const av[])
+{
+    if (ac == 1) {
+        std::cerr << "Error: a configuration file is needed" << std::endl;
+        return FAILURE;
+    }
+    if (ac > 2) {
+        std::cerr << "Error: only one configuration file is needed" << std::endl;
+        return FAILURE;
+    }
+    if (help(av[1]))
+        return SUCCESS;
+    return nts::ntsBegin(av[1]);
 }

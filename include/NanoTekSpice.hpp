@@ -11,12 +11,14 @@
     #define SUCCESS 0
     #define FAILURE 84
 
+#include <string>
+
 namespace nts {
     class NanoTekSpice {
 
     };
 
-    int ntsBegin();
+    int ntsBegin(std::string filePath);
 }
 
 

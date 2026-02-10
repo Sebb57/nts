@@ -11,7 +11,7 @@ void nts::AComponent::simulate(std::size_t tick)
 {
     if (tick == this->computedTick)
         return;
-    for (std::size_t i = 0; i < this->pinLinks; i++)
+    for (std::size_t i = 0; i < this->pinLinks.size(); i++)
         this->compute(i + 1);
     this->computedTick = tick;
 }
@@ -23,17 +23,17 @@ void nts::AComponent::setLink(std::size_t pin, nts::IComponent& other, std::size
 
     Link link { linkType, other, otherPin };
 
-    this->pinLinks[pin].insert(link);
+    this->pinLinks[pin].push_back(link);
 }
 
-std::unordered_map<std::size_t, std::unique_ptr<nts::Link>>& nts::AComponent::getLink(std::size_t pin)
+std::vector<nts::Link>& nts::AComponent::getLink(std::size_t pin)
 {
     if (pin >= this->pinLinks.size())
         throw nts::OutOfRangeException();
     return this->pinLinks[pin];
 }
 
-std::unordered_map<std::size_t, std::unique_ptr<nts::Link>> nts::AComponent::getLink(std::size_t pin) const
+std::vector<nts::Link> nts::AComponent::getLink(std::size_t pin) const
 {
     if (pin >= this->pinLinks.size())
         throw nts::OutOfRangeException();
