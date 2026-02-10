@@ -9,23 +9,12 @@
     #define ACOMPONENT_HPP_
 
 #include "IComponent.hpp"
+#include <exception>
 #include <memory>
 #include <unordered_map>
 #include <vector>
 
 namespace nts {
-    struct Link {
-        enum LinkType {
-            INPUT,
-            OUTPUT,
-            BIDIRECTIONAL
-        };
-
-        LinkType linkType;
-        IComponent& component;
-        std::size_t pin;
-    };
-
     class AComponent : public IComponent {
         std::vector<std::unordered_map<std::size_t, std::unique_ptr<Link>>> pinLinks;
         std::vector<nts::Tristate> output;
@@ -34,8 +23,14 @@ namespace nts {
         public:
             virtual void simulate(std::size_t tick);
             virtual nts::Tristate compute(std::size_t pin) = 0;
-            virtual void setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin);
-            virtual void getLink(std::size_t pin);
+            virtual void setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin, Link::LinkType linkType) final;
+            virtual std::unordered_map<std::size_t, std::unique_ptr<Link>>& getLink(std::size_t pin) final;
+            virtual std::unordered_map<std::size_t, std::unique_ptr<Link>> getLink(std::size_t pin) const final;
+    };
+
+    class OutOfRangeException : public std::exception {
+        public:
+            const char *what() const noexcept { return "Out of range"; }
     };
 }
 
