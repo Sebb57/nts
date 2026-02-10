@@ -9,16 +9,28 @@
     #define ACOMPONENT_HPP_
 
 #include "IComponent.hpp"
-#include <vector>
-#include <tuple>
 #include <memory>
+#include <unordered_map>
+#include <vector>
 
 namespace nts {
-    typedef std::tuple<IComponent&, std::size_t> pinLink;
+    struct Link {
+        enum LinkType {
+            INPUT,
+            OUTPUT,
+            BIDIRECTIONAL
+        };
+
+        LinkType linkType;
+        IComponent& component;
+        std::size_t pin;
+    };
 
     class AComponent : public IComponent {
-        std::vector<std::unique_ptr<pinLink>> pinLinks;
+        std::vector<std::unordered_map<std::size_t, std::unique_ptr<Link>>> pinLinks;
         std::vector<nts::Tristate> output;
+        std::size_t computedTick = 0 - 1;
+
         public:
             virtual void simulate(std::size_t tick);
             virtual nts::Tristate compute(std::size_t pin) = 0;
