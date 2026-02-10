@@ -6,7 +6,9 @@ set(CMAKE_CXX_FLAGS_DEBUG "-ggdb3")
 project(nanotekspice)
 
 add_library(core
-    src/nts.cpp
+    src/NanoTekSpice.cpp
+    src/AComponent.cpp
+    src/parser/Parser.cpp
 )
 target_include_directories(core PUBLIC include)
 
