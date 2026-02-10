@@ -1,2 +1,9 @@
 build/
 .cache/
+*.out
+*.gch
+documentation/
+nts_advanced/
+nts_single/
+subject_sample/
+.vscode/
