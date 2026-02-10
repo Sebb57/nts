@@ -1,7 +1,13 @@
-#include "AComponent.hpp"
+/*
+** EPITECH PROJECT, 2026
+** NanoTekSpice
+** File description:
+** main
+*/
+
+#include "NanoTekSpice.hpp"
 
 int main()
 {
-    std::cout << "Hello world!" << std::endl;
-    return 0;
+    return NanoTekSpice();
 }
