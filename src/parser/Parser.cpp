@@ -6,8 +6,11 @@
 */
 
 #include "Parser.hpp"
+#include "NanoTekSpice.hpp"
 #include <fstream>
 #include <iostream>
+#include <sstream>
+#include <vector>
 
 static std::string ignoreComment(const std::string &line)
 {
@@ -17,28 +20,66 @@ static std::string ignoreComment(const std::string &line)
     return line;
 }
 
-void nts::Parser::parseConfigFile(std::string filePath)
+static std::vector<std::string> parseLine(const std::string &line)
+{
+    std::vector<std::string> words;
+    std::istringstream iss(line);
+    std::string word;
+
+    while (iss >> word)
+        words.push_back(word);
+    return words;
+}
+
+void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
+{
+    std::vector<std::string> words;
+    std::string line;
+
+    while (std::getline(file, line)) {
+        line = ignoreComment(line);
+        if (line.empty())
+            continue;
+
+        words = parseLine(line);
+        if (words.size() != 2)
+            throw BadArgumentNumber();
+
+        // try
+        // {
+        //     nts::IComponent* tmpComponent = nts::ComponentFactory::createComponent(words[0]);
+
+        //     if (nano.containsComponent(words[1]))
+        //         throw std::runtime_error("ll");
+        //     nano.addComponent(words[1], tmpComponent);
+        // }
+        // catch (nts::ComponentFactory::BadComponentTypeException& e)
+        // {
+        //     throw nts::Parser::BadComponentTypeException(e.what());
+        // }
+
+        if (line == LINKS_STATEMENT)
+            return;
+    }
+    throw NoLinksStatementException();
+}
+
+void nts::Parser::parseConfigFile(std::string filePath, NanoTekSpice& nano)
 {
     std::ifstream file;
     std::string line;
-    nts::Parser::ParseStep parseStep = nts::Parser::ParseStep::NOTHING;
 
     file.open(filePath);
     while (std::getline(file, line)) {
         line = ignoreComment(line);
         if (line.empty())
             continue;
-        
-        switch (parseStep) {
-            case nts::Parser::ParseStep::NOTHING:
-                if (line == ".chipsets:")
-                    parseStep = nts::Parser::ParseStep::CHIPSETS;
-                break;
-            case nts::Parser::ParseStep::CHIPSETS:
-                break;
-            case nts::Parser::ParseStep::LINKS:
-                break;
-        }
+        if (line == CHIPSETS_STATEMENT)
+            break;
+        else
+            throw NoChipsetsStatementException();
     }
+    nts::Parser::getChipsets(file, nano);
+    // nts::Parser::getLinks(file, nano);
     file.close();
 }
