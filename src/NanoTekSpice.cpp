@@ -7,8 +7,8 @@
 
 #include "NanoTekSpice.hpp"
 
-int NanoTekSpice()
+int ntsBegin()
 {
-    
+
     return SUCCESS; // nts::Shell::shellLoop()
 }

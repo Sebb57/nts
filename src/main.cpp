@@ -9,5 +9,5 @@
 
 int main()
 {
-    return NanoTekSpice();
+    return nts::ntsBegin();
 }

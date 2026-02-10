@@ -15,8 +15,9 @@ namespace nts {
     class NanoTekSpice {
 
     };
+
+    int ntsBegin();
 }
 
-int NanoTekSpice();
 
 #endif /* NANO_TEK_SPICE_HPP_ */
