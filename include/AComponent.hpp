@@ -10,7 +10,6 @@
 
 #include "IComponent.hpp"
 #include <exception>
-#include <memory>
 #include <vector>
 
 namespace nts {
