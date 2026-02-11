@@ -9,6 +9,7 @@
 
 void nts::AComponent::simulate(std::size_t tick)
 {
+    (void) tick;
     // TODO
 }
 
