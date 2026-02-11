@@ -20,14 +20,14 @@
 namespace nts {
     class Parser {
         static void getChipsets(std::ifstream& file, NanoTekSpice& nano);
-        // static void getLinks();
+        static void getLinks(std::ifstream& file, NanoTekSpice& nano);
 
         public:
             static void parseConfigFile(std::string filePath, NanoTekSpice& nano);
 
             class ParserException : public std::exception {
                 public:
-                    virtual const char* what() const noexcept;
+                    virtual const char* what() const noexcept = 0;
             };
 
             class NoChipsetsStatementException : public ParserException {
@@ -52,6 +52,11 @@ namespace nts {
             class NoLinksStatementException : public ParserException {
                 public:
                     const char* what() const noexcept override { return (std::string(LINKS_STATEMENT) + " has to be in the configuration file").c_str(); }
+            };
+
+            class BadLinkSyntexException : public ParserException {
+                public:
+                    const char* what() const noexcept override { return "Link wrongly set: <component1>:<port1> <component2>:<port2>"; }
             };
     };
 }

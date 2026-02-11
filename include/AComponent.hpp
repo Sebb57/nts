@@ -16,7 +16,6 @@ namespace nts {
     class AComponent : public IComponent {
         std::vector<std::vector<Link>> pinLinks;
         std::vector<nts::Tristate> output;
-        std::size_t computedTick = 0 - 1;
 
         public:
             virtual void simulate(std::size_t tick);

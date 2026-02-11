@@ -11,8 +11,9 @@
 
 int nts::ntsBegin(std::string filePath)
 {
-    nts::Parser::parseConfigFile(filePath);
-    NanoTekSpice tmp;
-    nts::Shell shell = nts::Shell(tmp);
+    NanoTekSpice nano;
+
+    nts::Parser::parseConfigFile(filePath, nano);
+    nts::Shell shell = nts::Shell(nano);
     return shell.MainShellLoop();
 }

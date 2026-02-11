@@ -9,11 +9,7 @@
 
 void nts::AComponent::simulate(std::size_t tick)
 {
-    if (tick == this->computedTick)
-        return;
-    for (std::size_t i = 0; i < this->pinLinks.size(); i++)
-        this->compute(i + 1);
-    this->computedTick = tick;
+    // TODO
 }
 
 void nts::AComponent::setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin, nts::Link::LinkType linkType)

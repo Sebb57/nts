@@ -9,6 +9,7 @@
 #include "NanoTekSpice.hpp"
 #include <fstream>
 #include <iostream>
+#include <regex>
 #include <sstream>
 #include <vector>
 
@@ -31,8 +32,9 @@ static std::vector<std::string> parseLine(const std::string &line)
     return words;
 }
 
-void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
+void nts::Parser::getLinks(std::ifstream& file, NanoTekSpice& nano)
 {
+    (void) nano;
     std::vector<std::string> words;
     std::string line;
 
@@ -44,6 +46,37 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
         words = parseLine(line);
         if (words.size() != 2)
             throw BadArgumentNumber();
+
+        std::regex reg("^(.+):([0-9]+)");
+        std::smatch match;
+        std::smatch match2;
+
+        if (!std::regex_search(words[0], match, reg) || !std::regex_search(words[1], match2, reg))
+            throw BadLinkSyntexException();
+
+        // Set links
+    }
+}
+
+void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
+{
+    (void) nano;
+    std::vector<std::string> words;
+    std::string line;
+
+    while (std::getline(file, line)) {
+        line = ignoreComment(line);
+        if (line.empty())
+            continue;
+        if (line == LINKS_STATEMENT)
+            return;
+
+        words = parseLine(line);
+        if (words.size() == 0)
+            continue;
+        if (words.size() != 2) {
+            throw BadArgumentNumber();
+        }
 
         // try
         // {
@@ -57,9 +90,6 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
         // {
         //     throw nts::Parser::BadComponentTypeException(e.what());
         // }
-
-        if (line == LINKS_STATEMENT)
-            return;
     }
     throw NoLinksStatementException();
 }
@@ -80,6 +110,6 @@ void nts::Parser::parseConfigFile(std::string filePath, NanoTekSpice& nano)
             throw NoChipsetsStatementException();
     }
     nts::Parser::getChipsets(file, nano);
-    // nts::Parser::getLinks(file, nano);
+    nts::Parser::getLinks(file, nano);
     file.close();
 }
