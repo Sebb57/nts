@@ -12,17 +12,27 @@
     #define FAILURE 84
 
 #include "IComponent.hpp"
+#include <exception>
 #include <memory>
 #include <string>
 #include <unordered_map>
 
 namespace nts {
     class NanoTekSpice {
-        std::unordered_map<std::string, std::unique_ptr<IComponent>> components;
+        std::unordered_map<std::string, std::unique_ptr<IComponent>> _components;
 
         public:
-            void addComponent(std::string componentName, IComponent*& component);
-            bool containsComponent(std::string name);
+            void addComponent(const std::string& componentName, IComponent*& component);
+            bool containsComponent(const std::string& name);
+            IComponent* getComponent(const std::string& name);
+
+            class UndefinedComponentException : public std::exception {
+                std::string _name;
+
+                public:
+                    UndefinedComponentException(const std::string &name) : _name(name) {}
+                    const char* what() const noexcept { return ("Link to undefined component (" + _name + ")").c_str(); }
+            };
     };
 
     int ntsBegin(std::string filePath);

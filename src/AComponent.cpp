@@ -7,12 +7,12 @@
 
 #include "AComponent.hpp"
 
-void nts::AComponent::setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin, nts::Link::LinkType linkType)
+void nts::AComponent::setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin)
 {
     if (pin >= this->pinLinks.size())
         throw nts::OutOfRangeException();
 
-    Link link { linkType, other, otherPin };
+    Link link { other, otherPin };
 
     this->pinLinks[pin].push_back(link);
 }

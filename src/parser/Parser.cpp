@@ -48,13 +48,24 @@ void nts::Parser::getLinks(std::ifstream& file, NanoTekSpice& nano)
             throw BadArgumentNumber();
 
         std::regex reg("^(.+):([0-9]+)");
-        std::smatch match;
+        std::smatch match1;
         std::smatch match2;
 
-        if (!std::regex_search(words[0], match, reg) || !std::regex_search(words[1], match2, reg))
+        if (!std::regex_search(words[0], match1, reg) || !std::regex_search(words[1], match2, reg))
             throw BadLinkSyntexException();
 
-        // Set links
+        if (!nano.containsComponent(match1[1].str()))
+            throw nts::NanoTekSpice::UndefinedComponentException(match1[1].str());
+        if (!nano.containsComponent(match2[2].str()))
+            throw nts::NanoTekSpice::UndefinedComponentException(match2[1].str());
+
+        nts::IComponent* component1 = nano.getComponent(match1[1].str());
+        nts::IComponent* component2 = nano.getComponent(match2[1].str());
+        int pin1 = std::stoi(match1[2].str());
+        int pin2 = std::stoi(match2[2].str());
+
+        component1->setLink(pin1, *component2, pin2);
+        component2->setLink(pin2, *component1, pin1);
     }
 }
 

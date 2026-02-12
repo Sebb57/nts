@@ -20,7 +20,7 @@ namespace nts {
         public:
             virtual void simulate(std::size_t tick);
             virtual nts::Tristate compute(std::size_t pin) = 0;
-            virtual void setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin, Link::LinkType linkType) final;
+            virtual void setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin) final;
             virtual std::vector<Link>& getLink(std::size_t pin) final;
             virtual std::vector<Link> getLink(std::size_t pin) const final;
     };
