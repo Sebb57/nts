@@ -35,7 +35,7 @@ namespace nts {
         public:
             std::unique_ptr<IComponent> CreateComponent(std::string type);
 
-            class InvalidChipset : public std::exception {
+            class BadComponentTypeException : public std::exception {
                 public: 
                     const char* what() const noexcept override {return "Invalid Chipset";}
             };

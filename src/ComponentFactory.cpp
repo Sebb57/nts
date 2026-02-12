@@ -6,5 +6,5 @@ std::unique_ptr<nts::IComponent> nts::ComponentFactory::CreateComponent(std::str
 {
     if (this->ctorList[type])
         return this->ctorList[type]();
-    throw nts::ComponentFactory::InvalidChipset();
+    throw nts::ComponentFactory::BadComponentTypeException();
 }
