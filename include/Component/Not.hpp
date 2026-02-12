@@ -15,8 +15,8 @@ namespace nts {
         public:
             Not() = default;
             ~Not() = default;
-            nts::Tristate compute(std::size_t pin) final {std::cout << pin; return True;};
-            void simulate(std::size_t tick) final {std::cout << tick;};
+            nts::Tristate compute(std::size_t pin) final;
+            void simulate(std::size_t tick) final {(void) tick;};
     };
 }
 
