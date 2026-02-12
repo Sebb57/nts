@@ -43,12 +43,19 @@ void nts::Shell::ShellExit()
 
 void nts::Shell::ShellDisplay() 
 {
-    std::cout << "display" << std::endl;
+    for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
+        std::cout << it->first << std::endl;
+    }
 }
 
 void nts::Shell::ShellSimulate()
 {
-    std::cout << "simulate" << std::endl;
+    for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
+        it->second->simulate();
+    }
+    for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
+        it->second->updateState();
+    }
 }
 
 void nts::Shell::ShellLoop()

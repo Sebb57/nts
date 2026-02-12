@@ -21,9 +21,8 @@ nts::Tristate nts::Clock::compute(std::size_t pin)
     return nts::getInputValue(this->pinLinks[0]);
 }
 
-void nts::Clock::simulate(std::size_t tick)
+void nts::Clock::simulate()
 {
-    (void) tick;
     switch (this->_state) {
         case nts::True:
             this->_nextState = nts::False;

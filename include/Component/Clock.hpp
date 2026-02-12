@@ -22,7 +22,7 @@ namespace nts{
             Clock();
             nts::Tristate compute(std::size_t pin) final;
             void setState(nts::Tristate newState) {this->_state = newState;}
-            void simulate(std::size_t tick) final;
+            void simulate() final;
             void updateState() final;
     };
 }

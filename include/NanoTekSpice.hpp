@@ -20,9 +20,9 @@
 
 namespace nts {
     class NanoTekSpice {
-        std::unordered_map<std::string, std::unique_ptr<IComponent>> _components;
 
         public:
+            std::unordered_map<std::string, std::unique_ptr<IComponent>> _components;
             void addComponent(const std::string& componentName, std::unique_ptr<IComponent> component);
             bool containsComponent(const std::string& name);
             bool empty() { return this->_components.empty(); }
