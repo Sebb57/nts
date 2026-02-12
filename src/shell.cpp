@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** nts
+** File description:
+** shell.cpp
+*/
+
 #include "Shell.hpp"
 #include <string>
 #include <csignal>
@@ -46,7 +53,16 @@ void nts::Shell::ShellSimulate()
 
 void nts::Shell::ShellLoop()
 {
-    std::cout << "loop" << std::endl;
+    while (!this->loopExit) {
+        if (nts::gSignalStatus == SIGINT) {
+            this->loopExit = true;
+            nts::gSignalStatus = 0;
+            break;
+        }
+        this->ShellSimulate();
+        this->ShellDisplay();
+    }
+    this->loopExit = false;
 }
 
 void nts::Shell::ShellSetValue()

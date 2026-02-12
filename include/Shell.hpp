@@ -21,6 +21,7 @@ namespace nts {
         NanoTekSpice& _Circuit;
         std::string line = "";
         bool exit = false;
+        bool loopExit = false;
 
         static void ShellSignalHandler(int signal);
         void ShellExit();
