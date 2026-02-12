@@ -93,7 +93,7 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
 
         try
         {
-            std::unique_ptr<nts::IComponent> tmpComponent = nts::ComponentFactory::CreateComponent(words[0]);
+            std::unique_ptr<nts::IComponent> tmpComponent = nts::ComponentFactory::createComponent(words[0]);
 
             if (nano.containsComponent(words[1]))
                 throw nts::NanoTekSpice::UndefinedComponentException();

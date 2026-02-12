@@ -11,7 +11,7 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"not", create<nts::Not>}
 };
 
-std::unique_ptr<nts::IComponent> nts::ComponentFactory::CreateComponent(std::string type)
+std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(std::string type)
 {
     if (nts::ComponentFactory::ctorList.find(type) == nts::ComponentFactory::ctorList.end())
         throw nts::ComponentFactory::BadComponentTypeException();

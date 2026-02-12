@@ -28,7 +28,7 @@ namespace nts {
         static std::unordered_map<std::string, std::function<std::unique_ptr<IComponent>()>> ctorList;
         
         public:
-            static std::unique_ptr<IComponent> CreateComponent(std::string type);
+            static std::unique_ptr<IComponent> createComponent(std::string type);
 
             class BadComponentTypeException : public std::exception {
                 public: 
