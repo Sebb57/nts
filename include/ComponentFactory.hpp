@@ -18,6 +18,7 @@
 #include "Input.hpp"
 #include "True.hpp"
 #include "False.hpp"
+#include "Output.hpp"
 
 namespace nts {
     template<typename T>
