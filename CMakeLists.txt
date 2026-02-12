@@ -10,8 +10,9 @@ add_library(core
     src/AComponent.cpp
     src/parser/Parser.cpp
     src/shell.cpp
+    src/ComponentFactory.cpp
 )
-target_include_directories(core PUBLIC include)
+target_include_directories(core PUBLIC include include/Component)
 
 add_executable(${PROJECT_NAME} src/main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE core)

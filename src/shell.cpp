@@ -21,7 +21,7 @@ int nts::Shell::MainShellLoop()
             std::cout << "too many arguments" << std::endl;
             continue;
         }
-        if (this->shellCommands.contains(this->line))
+        if (this->shellCommands[this->line])
             (this->*shellCommands[this->line])();
         else 
             ShellSetValue();
