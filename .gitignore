@@ -1,4 +1,5 @@
 build/
+debug/
 .cache/
 *.out
 *.gch
@@ -7,3 +8,4 @@ nts_advanced/
 nts_single/
 subject_sample/
 .vscode/
+vgcore*
