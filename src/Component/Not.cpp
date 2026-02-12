@@ -11,7 +11,7 @@ nts::Tristate nts::Not::compute(std::size_t pin)
             return nts::False;
         case nts::False:
             return nts::True;
-        case nts::Undefined:
+        default:
             return nts::Undefined;
     }
 }
