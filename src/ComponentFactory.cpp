@@ -4,6 +4,7 @@
 
 std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>> nts::ComponentFactory::ctorList = {
     {"input", create<nts::Input>},
+    {"output", create<nts::Output>},
     {"true", create<nts::TrueComponent>},
     {"false", create<nts::FalseComponent>},
     {"clock", create<nts::Clock>},
