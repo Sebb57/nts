@@ -17,8 +17,8 @@ class TrueComponent : public nts::AComponent {
             TrueComponent() = default;
             ~TrueComponent() = default;
             nts::Tristate compute(std::size_t pin) final {(void) pin; return nts::True;};
+            void setState(nts::Tristate newState) {(void) newState; throw nts::TrueComponent::IncorrectAssignTrue();}
             void simulate(std::size_t tick) final {(void) tick;};
-            void updateState(nts::Tristate newState) {(void) newState; throw nts::TrueComponent::IncorrectAssignTrue();}
 
             class IncorrectAssignTrue : public std::exception {
                 const char* what() const noexcept override {return "can't set True to another state";}

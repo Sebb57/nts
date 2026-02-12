@@ -3,8 +3,15 @@
 #include "Not.hpp"
 #include <vector>
 
+nts::Not::Not()
+{
+    this->pinLinks = std::vector<std::vector<nts::Link>>(NOT_N_PINS);
+}
+
 nts::Tristate nts::Not::compute(std::size_t pin)
 {
+    if (pin > NOT_N_PINS)
+        throw nts::OutOfRangeException();
     if (pin != NOT_OUTPUT)
         return nts::Tristate::Undefined;
 

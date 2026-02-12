@@ -57,7 +57,7 @@ void nts::Parser::getLinks(std::ifstream& file, NanoTekSpice& nano)
 
         if (!nano.containsComponent(match1[1].str()))
             throw nts::NanoTekSpice::UndefinedComponentException();
-        if (!nano.containsComponent(match2[2].str()))
+        if (!nano.containsComponent(match2[1].str()))
             throw nts::NanoTekSpice::UndefinedComponentException();
 
         nts::IComponent* component1 = nano.getComponent(match1[1].str());

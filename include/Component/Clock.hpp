@@ -17,9 +17,9 @@ namespace nts{
         nts::Tristate nextState = Undefined;
 
         public:
-            nts::Tristate compute(std::size_t pin) final {(void) pin; return this->state;};
+        nts::Tristate compute(std::size_t pin) final {(void) pin; return this->state;};
+        void setState(nts::Tristate newState) {this->state = newState;}
             void simulate(std::size_t tick) final;
-            void updateState(nts::Tristate newState) {this->state = newState;}
     };
 }
 

@@ -16,7 +16,6 @@ namespace nts {
     class AComponent : public IComponent {
         protected:
             std::vector<std::vector<Link>> pinLinks;
-            std::vector<nts::Tristate> output;
 
         public:
             virtual ~AComponent() = default;

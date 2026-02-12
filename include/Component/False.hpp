@@ -16,8 +16,8 @@ namespace nts {
             FalseComponent() = default;
             ~FalseComponent() = default;
             nts::Tristate compute(std::size_t pin) final {(void) pin; return nts::False;};
+            void setState(nts::Tristate newState) {(void) newState; throw nts::FalseComponent::IncorrectAssignFalse();}
             void simulate(std::size_t tick) final {(void) tick;};
-            void updateState(nts::Tristate newState) {(void) newState; throw nts::FalseComponent::IncorrectAssignFalse();}
 
             class IncorrectAssignFalse : public std::exception {
                 const char* what() const noexcept override {return "can't set False to another state";}

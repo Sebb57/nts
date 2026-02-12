@@ -9,7 +9,7 @@
 
 void nts::AComponent::setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin)
 {
-    if (pin >= this->pinLinks.size())
+    if (pin > this->pinLinks.size())
         throw nts::OutOfRangeException();
 
     Link link { other, otherPin };

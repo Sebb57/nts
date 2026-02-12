@@ -10,16 +10,18 @@
 
 #include "AComponent.hpp"
 
+    #define NOT_N_PINS 2
     #define NOT_INPUT 1
     #define NOT_OUTPUT 2
 
 namespace nts {
     class Not : public nts::AComponent {
         public:
-            Not() = default;
+            Not();
             ~Not() = default;
             nts::Tristate compute(std::size_t pin) final;
-            void simulate(std::size_t tick) final {(void) tick;};
+            void simulate(std::size_t tick) final {(void) tick;}
+            void updateState() final {}
     };
 }
 
