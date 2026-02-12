@@ -16,17 +16,3 @@ void nts::AComponent::setLink(std::size_t pin, nts::IComponent& other, std::size
 
     this->pinLinks[pin].push_back(link);
 }
-
-std::vector<nts::Link>& nts::AComponent::getLink(std::size_t pin)
-{
-    if (pin >= this->pinLinks.size())
-        throw nts::OutOfRangeException();
-    return this->pinLinks[pin];
-}
-
-std::vector<nts::Link> nts::AComponent::getLink(std::size_t pin) const
-{
-    if (pin >= this->pinLinks.size())
-        throw nts::OutOfRangeException();
-    return this->pinLinks[pin];
-}

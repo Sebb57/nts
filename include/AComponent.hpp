@@ -14,15 +14,13 @@
 
 namespace nts {
     class AComponent : public IComponent {
-        std::vector<std::vector<Link>> pinLinks;
-        std::vector<nts::Tristate> output;
+        protected:
+            std::vector<std::vector<Link>> pinLinks;
+            std::vector<nts::Tristate> output;
 
         public:
-            virtual void simulate(std::size_t tick);
-            virtual nts::Tristate compute(std::size_t pin) = 0;
+            virtual ~AComponent() = default;
             virtual void setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin) final;
-            virtual std::vector<Link>& getLink(std::size_t pin) final;
-            virtual std::vector<Link> getLink(std::size_t pin) const final;
     };
 
     class OutOfRangeException : public std::exception {

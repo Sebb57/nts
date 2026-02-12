@@ -2,9 +2,17 @@
 #include "IComponent.hpp"
 #include <memory>
 
+std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>> nts::ComponentFactory::ctorList = {
+    {"input", create<nts::Input>},
+    {"true", create<nts::TrueComponent>},
+    {"false", create<nts::FalseComponent>},
+    {"clock", create<nts::Clock>},
+    {"not", create<nts::Not>}
+};
+
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::CreateComponent(std::string type)
 {
-    if (this->ctorList[type])
-        return this->ctorList[type]();
-    throw nts::ComponentFactory::BadComponentTypeException();
+    if (nts::ComponentFactory::ctorList.find(type) == nts::ComponentFactory::ctorList.end())
+        throw nts::ComponentFactory::BadComponentTypeException();
+    return nts::ComponentFactory::ctorList[type]();
 }

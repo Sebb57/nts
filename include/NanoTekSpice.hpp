@@ -16,26 +16,31 @@
 #include <memory>
 #include <string>
 #include <unordered_map>
+#include <vector>
 
 namespace nts {
     class NanoTekSpice {
         std::unordered_map<std::string, std::unique_ptr<IComponent>> _components;
 
         public:
-            void addComponent(const std::string& componentName, IComponent*& component);
+            void addComponent(const std::string& componentName, std::unique_ptr<IComponent> component);
             bool containsComponent(const std::string& name);
+            bool empty() { return this->_components.empty(); }
             IComponent* getComponent(const std::string& name);
 
             class UndefinedComponentException : public std::exception {
-                std::string _name;
-
                 public:
-                    UndefinedComponentException(const std::string &name) : _name(name) {}
-                    const char* what() const noexcept { return ("Link to undefined component (" + _name + ")").c_str(); }
+                    const char* what() const noexcept { return "Link to undefined component"; }
             };
     };
 
+    class MultipleValuesToInputException : public std::exception {
+        public:
+            const char* what() const noexcept { return "Input has received multiple values"; }
+    };
+
     int ntsBegin(std::string filePath);
+    Tristate getInputValue(std::vector<Link> pinLinks);
 }
 
 

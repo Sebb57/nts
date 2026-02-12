@@ -1,11 +1,14 @@
-#include "Not.hpp"
 #include "IComponent.hpp"
-
+#include "NanoTekSpice.hpp"
+#include "Not.hpp"
+#include <vector>
 
 nts::Tristate nts::Not::compute(std::size_t pin)
 {
-    std::vector<Link> input = getLink(pin);
-    nts::Tristate value = input[0].component.compute(input[0].pin);
+    if (pin != NOT_OUTPUT)
+        return nts::Tristate::Undefined;
+
+    nts::Tristate value = nts::getInputValue(this->pinLinks[NOT_OUTPUT]);
     switch (value) {
         case nts::True:
             return nts::False;

@@ -49,6 +49,11 @@ namespace nts {
                     const char* what() const noexcept override { return this->_msg.c_str(); }
             };
 
+            class ZeroComponentException : public ParserException {
+                public:
+                    const char* what() const noexcept override { return "At least one component has to be created"; }
+            };
+
             class NoLinksStatementException : public ParserException {
                 public:
                     const char* what() const noexcept override { return (std::string(LINKS_STATEMENT) + " has to be in the configuration file").c_str(); }

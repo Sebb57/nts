@@ -5,8 +5,9 @@
 ** Parser
 */
 
-#include "Parser.hpp"
+#include "ComponentFactory.hpp"
 #include "NanoTekSpice.hpp"
+#include "Parser.hpp"
 #include <fstream>
 #include <iostream>
 #include <regex>
@@ -55,9 +56,9 @@ void nts::Parser::getLinks(std::ifstream& file, NanoTekSpice& nano)
             throw BadLinkSyntexException();
 
         if (!nano.containsComponent(match1[1].str()))
-            throw nts::NanoTekSpice::UndefinedComponentException(match1[1].str());
+            throw nts::NanoTekSpice::UndefinedComponentException();
         if (!nano.containsComponent(match2[2].str()))
-            throw nts::NanoTekSpice::UndefinedComponentException(match2[1].str());
+            throw nts::NanoTekSpice::UndefinedComponentException();
 
         nts::IComponent* component1 = nano.getComponent(match1[1].str());
         nts::IComponent* component2 = nano.getComponent(match2[1].str());
@@ -82,6 +83,7 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
         if (line == LINKS_STATEMENT)
             return;
 
+
         words = parseLine(line);
         if (words.size() == 0)
             continue;
@@ -89,18 +91,18 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
             throw BadArgumentNumber();
         }
 
-        // try
-        // {
-        //     nts::IComponent* tmpComponent = nts::ComponentFactory::createComponent(words[0]);
+        try
+        {
+            std::unique_ptr<nts::IComponent> tmpComponent = nts::ComponentFactory::CreateComponent(words[0]);
 
-        //     if (nano.containsComponent(words[1]))
-        //         throw std::runtime_error("ll");
-        //     nano.addComponent(words[1], tmpComponent);
-        // }
-        // catch (nts::ComponentFactory::BadComponentTypeException& e)
-        // {
-        //     throw nts::Parser::BadComponentTypeException(e.what());
-        // }
+            if (nano.containsComponent(words[1]))
+                throw nts::NanoTekSpice::UndefinedComponentException();
+            nano.addComponent(words[1], std::move(tmpComponent));
+        }
+        catch (nts::ComponentFactory::BadComponentTypeException& e)
+        {
+            throw nts::Parser::BadComponentTypeException(e.what());
+        }
     }
     throw NoLinksStatementException();
 }
@@ -121,6 +123,10 @@ void nts::Parser::parseConfigFile(std::string filePath, NanoTekSpice& nano)
             throw NoChipsetsStatementException();
     }
     nts::Parser::getChipsets(file, nano);
+
+    if (nano.empty())
+        throw nts::Parser::ZeroComponentException();
+
     nts::Parser::getLinks(file, nano);
     file.close();
 }

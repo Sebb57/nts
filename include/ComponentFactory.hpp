@@ -24,16 +24,10 @@ namespace nts {
     static std::unique_ptr<IComponent> create() {return std::make_unique<T>();}
 
     class ComponentFactory {
-        std::unordered_map<std::string, std::function<std::unique_ptr<IComponent>()>> ctorList = {
-            {"input", create<nts::Input>},
-            {"true", create<nts::TrueComponent>},
-            {"false", create<nts::FalseComponent>},
-            {"clock", create<nts::Clock>},
-            {"not", create<nts::Not>}
-        };
-
+        static std::unordered_map<std::string, std::function<std::unique_ptr<IComponent>()>> ctorList;
+        
         public:
-            std::unique_ptr<IComponent> CreateComponent(std::string type);
+            static std::unique_ptr<IComponent> CreateComponent(std::string type);
 
             class BadComponentTypeException : public std::exception {
                 public: 

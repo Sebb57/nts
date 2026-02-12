@@ -11,14 +11,14 @@
 #include <memory>
 #include <unordered_map>
 #include <utility>
+#include <vector>
 
-void nts::NanoTekSpice::addComponent(const std::string& componentName, nts::IComponent*& component)
+void nts::NanoTekSpice::addComponent(const std::string& componentName, std::unique_ptr<nts::IComponent> component)
 {
-    if (!this->containsComponent(componentName))
-        throw nts::NanoTekSpice::UndefinedComponentException(componentName);
+    if (this->containsComponent(componentName))
+        throw nts::NanoTekSpice::UndefinedComponentException();
 
-    std::unique_ptr<nts::IComponent> tmp(component);
-    this->_components[componentName] = std::move(tmp);
+    this->_components[componentName] = std::move(component);
 }
 
 bool nts::NanoTekSpice::containsComponent(const std::string& name)
@@ -29,16 +29,44 @@ bool nts::NanoTekSpice::containsComponent(const std::string& name)
 nts::IComponent* nts::NanoTekSpice::getComponent(const std::string& name)
 {
     if (!this->containsComponent(name))
-        throw nts::NanoTekSpice::UndefinedComponentException(name);
+        throw nts::NanoTekSpice::UndefinedComponentException();
 
     return this->_components[name].get();
+}
+
+nts::Tristate nts::getInputValue(std::vector<Link> pinLinks)
+{
+    nts::Tristate value = nts::Tristate::Undefined;
+    nts::Tristate tmp = nts::Tristate::Undefined;
+
+    for (nts::Link link: pinLinks) {
+        tmp = link.component.compute(link.pin);
+        if (tmp != nts::Tristate::Undefined && value != nts::Tristate::Undefined)
+            throw MultipleValuesToInputException();
+        value = tmp;
+    }
+    return value;
 }
 
 int nts::ntsBegin(std::string filePath)
 {
     NanoTekSpice nano;
 
-    nts::Parser::parseConfigFile(filePath, nano);
+    try
+    {
+        nts::Parser::parseConfigFile(filePath, nano);
+    }
+    catch (nts::Parser::ParserException& e)
+    {
+        std::cerr << "Parser error: " << e.what() << std::endl;
+        return FAILURE;
+    }
+    catch (nts::NanoTekSpice::UndefinedComponentException& e)
+    {
+        std::cerr << "Parser error: " << e.what() << std::endl;
+        return FAILURE;
+    }
+
     nts::Shell shell = nts::Shell(nano);
     return shell.MainShellLoop();
 }

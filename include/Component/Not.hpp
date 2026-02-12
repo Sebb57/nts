@@ -10,6 +10,9 @@
 
 #include "AComponent.hpp"
 
+    #define NOT_INPUT 1
+    #define NOT_OUTPUT 2
+
 namespace nts {
     class Not : public nts::AComponent {
         public:
