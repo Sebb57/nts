@@ -7,12 +7,6 @@
 
 #include "AComponent.hpp"
 
-void nts::AComponent::simulate(std::size_t tick)
-{
-    (void) tick;
-    // TODO
-}
-
 void nts::AComponent::setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin, nts::Link::LinkType linkType)
 {
     if (pin >= this->pinLinks.size())
