@@ -14,7 +14,7 @@
 namespace nts{
     class Clock : public nts::AComponent {
         nts::Tristate state = Undefined;
-        nts::Tristate previousState = Undefined;
+        nts::Tristate nextState = Undefined;
 
         public:
             nts::Tristate compute(std::size_t pin) final {(void) pin; return this->state;};
