@@ -6,9 +6,14 @@
 */
 
 #include "Shell.hpp"
+#include "IComponent.hpp"
+#include <charconv>
+#include <map>
+#include <memory>
 #include <string>
 #include <csignal>
 #include <sstream>
+#include "Input.hpp"
  
 void nts::Shell::ShellSignalHandler(int signal)
 {
@@ -72,7 +77,24 @@ void nts::Shell::ShellLoop()
     this->loopExit = false;
 }
 
+
 void nts::Shell::ShellSetValue()
 {
-    std::cout << "set value" << std::endl;
+    std::size_t separator = this->line.find(ASSIGNMENT_OPERATOR);
+    if (separator == std::string::npos || this->line.find(ASSIGNMENT_OPERATOR, separator + 1) != std::string::npos)
+        return; //throw error
+    std::string name = this->line.substr(0, separator);
+    std::string valueStr = this->line.substr(separator + 1);
+    if (std::atoi(valueStr.c_str()) < 0)
+        return; //throw error
+    nts::Tristate value = (valueStr == "0") ? nts::False : nts::True;
+    for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
+        if (it->first == name) {
+            if (auto* input = dynamic_cast<nts::Input*>(it->second.get())) {
+                input->setState(value);
+                // input->print();
+            }
+        }
+    }
 }
+

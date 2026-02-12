@@ -14,6 +14,8 @@
 #include <csignal>
 #include "NanoTekSpice.hpp"
 
+    #define ASSIGNMENT_OPERATOR "="
+    
 namespace nts {
     inline volatile std::sig_atomic_t gSignalStatus = 0;
 

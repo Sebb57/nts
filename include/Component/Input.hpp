@@ -23,6 +23,7 @@ namespace nts {
             void setState(nts::Tristate newState) {this->state = newState;}
             void simulate() override {}
             void updateState() final {}
+            // void print() {if (state == nts::True) std::cout << "true" << std::endl; else std::cout << "false/u" << std::endl;}
         };
 }
 
