@@ -19,6 +19,7 @@ namespace nts{
         public:
             nts::Tristate compute(std::size_t pin) final {(void) pin; return this->state;};
             void simulate(std::size_t tick) final;
+            void updateState(nts::Tristate newState) {this->state = newState;}
     };
 }
 
