@@ -11,6 +11,7 @@ add_library(core
     src/parser/Parser.cpp
     src/shell.cpp
     src/ComponentFactory.cpp
+    src/Component/Not.cpp
 )
 target_include_directories(core PUBLIC include include/Component)
 
