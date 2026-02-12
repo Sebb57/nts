@@ -12,8 +12,12 @@
 #include <functional>
 #include <memory>
 #include <unordered_map>
+#include "Clock.hpp"
 #include "IComponent.hpp"
 #include "Not.hpp"
+#include "Input.hpp"
+#include "True.hpp"
+#include "False.hpp"
 
 namespace nts {
     template<typename T>
@@ -21,6 +25,10 @@ namespace nts {
 
     class ComponentFactory {
         std::unordered_map<std::string, std::function<std::unique_ptr<IComponent>()>> ctorList = {
+            {"input", create<nts::Input>},
+            {"true", create<nts::TrueComponent>},
+            {"false", create<nts::FalseComponent>},
+            {"clock", create<nts::Clock>},
             {"not", create<nts::Not>}
         };
 
