@@ -21,7 +21,7 @@ namespace nts {
             ~Input() = default;
             nts::Tristate compute(std::size_t pin) override;
             void setState(nts::Tristate newState) {this->state = newState;}
-            void simulate(std::size_t tick) override;
+            void simulate(std::size_t tick) override {(void) tick;};
             void updateState() final {}
         };
 }

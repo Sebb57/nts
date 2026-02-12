@@ -1,0 +1,13 @@
+#include "True.hpp" 
+
+nts::TrueComponent::TrueComponent()
+{
+    this->pinLinks = std::vector<std::vector<nts::Link>>(TRUE_N_PINS);
+}
+
+nts::Tristate nts::TrueComponent::compute(std::size_t pin)
+{
+    if (pin > TRUE_N_PINS)
+        throw nts::OutOfRangeException();
+    return nts::True;
+}

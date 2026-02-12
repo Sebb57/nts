@@ -21,6 +21,7 @@ namespace nts {
             ~Output() = default;
             nts::Tristate compute(std::size_t pin) final;
             void simulate(std::size_t tick) final {(void) tick;};
+            void updateState() final {}
         };
 }
 

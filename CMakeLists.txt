@@ -13,6 +13,10 @@ add_library(core
     src/ComponentFactory.cpp
     src/Component/Not.cpp
     src/Component/Clock.cpp
+    src/Component/Output.cpp
+    src/Component/Input.cpp
+    src/Component/True.cpp
+    src/Component/False.cpp
 )
 target_include_directories(core PUBLIC include include/Component)
 

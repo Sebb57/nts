@@ -14,5 +14,5 @@ void nts::AComponent::setLink(std::size_t pin, nts::IComponent& other, std::size
 
     Link link { other, otherPin };
 
-    this->pinLinks[pin].push_back(link);
+    this->pinLinks[pin - 1].push_back(link);
 }

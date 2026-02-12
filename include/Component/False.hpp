@@ -10,18 +10,16 @@
 
 #include "AComponent.hpp"
 
+    #define FALSE_N_PINS 1
+
 namespace nts {
     class FalseComponent : public nts::AComponent {
         public:
-            FalseComponent() = default;
+            FalseComponent();
             ~FalseComponent() = default;
-            nts::Tristate compute(std::size_t pin) final {(void) pin; return nts::False;};
-            void setState(nts::Tristate newState) {(void) newState; throw nts::FalseComponent::IncorrectAssignFalse();}
+            nts::Tristate compute(std::size_t pin) final;
             void simulate(std::size_t tick) final {(void) tick;};
-
-            class IncorrectAssignFalse : public std::exception {
-                const char* what() const noexcept override {return "can't set False to another state";}
-            };
+            void updateState() final {}
         };
 }
 

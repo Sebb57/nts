@@ -9,20 +9,17 @@
     #define TRUE_HPP_
 
 #include "AComponent.hpp"
-#include <exception>
+
+    #define TRUE_N_PINS 1
 
 namespace nts {
-class TrueComponent : public nts::AComponent {
+    class TrueComponent : public nts::AComponent {
         public:
-            TrueComponent() = default;
+            TrueComponent();
             ~TrueComponent() = default;
-            nts::Tristate compute(std::size_t pin) final {(void) pin; return nts::True;};
-            void setState(nts::Tristate newState) {(void) newState; throw nts::TrueComponent::IncorrectAssignTrue();}
+            nts::Tristate compute(std::size_t pin) final;
             void simulate(std::size_t tick) final {(void) tick;};
-
-            class IncorrectAssignTrue : public std::exception {
-                const char* what() const noexcept override {return "can't set True to another state";}
-            };
+            void updateState() final {}
         };
 }
 

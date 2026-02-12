@@ -11,16 +11,20 @@
 void nts::Clock::simulate(std::size_t tick)
 {
     (void) tick;
-    this->nextState = this->state;
-    switch (this->nextState) {
+    switch (this->_state) {
         case nts::True:
-            this->state = nts::False;
+            this->_nextState = nts::False;
             break;
         case nts::False:
-            this->state = nts::False;
+            this->_nextState = nts::False;
             break;
         default:
-            this->state = nts::Undefined;
+            this->_nextState = nts::Undefined;
             break;
     }
+}
+
+void nts::Clock::updateState()
+{
+    this->_state = this->_nextState;
 }
