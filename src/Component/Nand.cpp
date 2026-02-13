@@ -1,0 +1,31 @@
+#include "IComponent.hpp"
+#include "NanoTekSpice.hpp"
+#include "Nand.hpp"
+#include <vector>
+
+nts::Nand::Nand()
+{
+    this->pinLinks = std::vector<std::vector<nts::Link>>(NAND_N_PINS);
+}
+
+nts::Tristate nts::Nand::compute(std::size_t pin)
+{
+    if (pin > NAND_N_PINS)
+        throw nts::OutOfRangeException();
+    if (pin != NAND_OUTPUT)
+        return nts::Tristate::Undefined;
+
+    nts::Tristate value1 = nts::getInputValue(this->pinLinks[NAND_INPUT1 - 1]);
+    nts::Tristate value2 = nts::getInputValue(this->pinLinks[NAND_INPUT2 - 1]);
+
+    if (value1 == nts::Tristate::True && value2 == nts::Tristate::True)
+        return nts::Tristate::False;
+    if ((value1 == nts::Tristate::False && value2 == nts::Tristate::False) ||
+        (value1 == nts::Tristate::True && value2 == nts::Tristate::False) || 
+        (value1 == nts::Tristate::False && value2 == nts::Tristate::True) ||
+        (value1 == nts::Tristate::Undefined && value2 == nts::Tristate::False) ||
+        (value1 == nts::Tristate::False && value2 == nts::Tristate::Undefined)
+    )
+        return nts::Tristate::True;
+    return nts::Tristate::Undefined;
+}

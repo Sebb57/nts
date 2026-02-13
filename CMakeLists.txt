@@ -20,6 +20,8 @@ add_library(core
     src/Component/And.cpp
     src/Component/Or.cpp
     src/Component/Xor.cpp
+    src/Component/Nand.cpp
+    src/Component/Nor.cpp
 )
 target_include_directories(core PUBLIC include include/Component)
 

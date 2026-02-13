@@ -1,0 +1,31 @@
+#include "IComponent.hpp"
+#include "NanoTekSpice.hpp"
+#include "Nor.hpp"
+#include <vector>
+
+nts::Nor::Nor()
+{
+    this->pinLinks = std::vector<std::vector<nts::Link>>(NOR_N_PINS);
+}
+
+nts::Tristate nts::Nor::compute(std::size_t pin)
+{
+    if (pin > NOR_N_PINS)
+        throw nts::OutOfRangeException();
+    if (pin != NOR_OUTPUT)
+        return nts::Tristate::Undefined;
+
+    nts::Tristate value1 = nts::getInputValue(this->pinLinks[NOR_INPUT1 - 1]);
+    nts::Tristate value2 = nts::getInputValue(this->pinLinks[NOR_INPUT2 - 1]);
+
+    if ((value1 == nts::Tristate::True && value2 == nts::Tristate::True) ||
+        (value1 == nts::Tristate::True && value2 == nts::Tristate::False) || 
+        (value1 == nts::Tristate::False && value2 == nts::Tristate::True) ||
+        (value1 == nts::Tristate::Undefined && value2 == nts::Tristate::True) ||
+        (value1 == nts::Tristate::True && value2 == nts::Tristate::Undefined)
+    )
+        return nts::Tristate::False;
+    if (value1 == nts::Tristate::False && value2 == nts::Tristate::False)
+        return nts::Tristate::True;
+    return nts::Tristate::Undefined;
+}
