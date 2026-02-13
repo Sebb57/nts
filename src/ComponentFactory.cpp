@@ -10,6 +10,7 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"and", create<nts::And>},
     {"or", create<nts::Or>},
     {"xor", create<nts::Xor>},
+    {"4001", create<nts::FourNor>},
 };
 
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(std::string type)

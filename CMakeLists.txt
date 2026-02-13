@@ -22,6 +22,12 @@ add_library(core
     src/Component/Xor.cpp
     src/Component/Nand.cpp
     src/Component/Nor.cpp
+    src/Component/4001.cpp
+    src/Component/4011.cpp
+    src/Component/4030.cpp
+    src/Component/4069.cpp
+    src/Component/4071.cpp
+    src/Component/4081.cpp
 )
 target_include_directories(core PUBLIC include include/Component)
 
