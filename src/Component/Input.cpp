@@ -7,7 +7,7 @@ nts::Input::Input()
 
 nts::Tristate nts::Input::compute(std::size_t pin)
 {
-    if (pin > INPUT_N_PINS)
+    if (pin > INPUT_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
 
     return this->state;

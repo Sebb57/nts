@@ -13,9 +13,10 @@
 #include <string>
 #include <csignal>
 #include <sstream>
+#include "Clock.hpp"
 #include "Input.hpp"
 #include "Output.hpp"
- 
+
 void nts::Shell::ShellSignalHandler(int signal)
 {
     nts::gSignalStatus = signal;
@@ -55,15 +56,19 @@ void nts::Shell::ShellDisplay()
     std::cout << "input(s):" << std::endl;
     for (auto it = inputs.begin(); it != inputs.end(); ++it) {
         std::cout << "\t" << it->first << ": ";
-        if (auto* input = dynamic_cast<nts::Input*>(it->second))
-                std::cout << *input << std::endl;
+        if (auto* input = dynamic_cast<nts::Input*>(it->second)) {
+            std::cout << *input << std::endl;
+            continue;
+        }
+        if (auto* clock = dynamic_cast<nts::Clock*>(it->second))
+            std::cout << *clock << std::endl;
     }
 
     std::cout << "output(s):" << std::endl;
     for (auto it = outputs.begin(); it != outputs.end(); ++it) {
         std::cout << "\t" << it->first << ": ";
         if (auto* output = dynamic_cast<nts::Output*>(it->second))
-                std::cout << *output << std::endl;
+            std::cout << *output << std::endl;
     }
 }
 
