@@ -1,4 +1,5 @@
 #include "ComponentFactory.hpp"
+#include "And.hpp"
 #include "IComponent.hpp"
 #include <memory>
 
@@ -8,7 +9,8 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"true", create<nts::TrueComponent>},
     {"false", create<nts::FalseComponent>},
     {"clock", create<nts::Clock>},
-    {"not", create<nts::Not>}
+    {"not", create<nts::Not>},
+    {"and", create<nts::And>}
 };
 
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(std::string type)

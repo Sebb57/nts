@@ -17,6 +17,7 @@ add_library(core
     src/Component/Input.cpp
     src/Component/True.cpp
     src/Component/False.cpp
+    src/Component/And.cpp
 )
 target_include_directories(core PUBLIC include include/Component)
 
