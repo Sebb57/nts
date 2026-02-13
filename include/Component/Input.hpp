@@ -15,12 +15,12 @@
 
 namespace nts {
     class Input : public nts::AComponent {
-        nts::Tristate state = nts::Undefined;
+        nts::Tristate _state = nts::Undefined;
         public:
             Input();
             ~Input() = default;
             nts::Tristate compute(std::size_t pin) override;
-            void setState(nts::Tristate newState) {this->state = newState;}
+            void setState(nts::Tristate newState) {this->_state = newState;}
             void simulate() override {}
             void updateState() override {}
     };

@@ -123,6 +123,10 @@ void nts::Shell::ShellSetValue()
                 input->setState(value);
                 return;
             }
+            if (auto* clock = dynamic_cast<nts::Clock*>(it->second)) {
+                clock->setState(value);
+                return;
+            }
         }
     }
     std::cout << "cannot set value" << std::endl;

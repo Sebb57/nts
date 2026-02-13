@@ -10,7 +10,7 @@ nts::Tristate nts::Input::compute(std::size_t pin)
     if (pin > INPUT_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
 
-    return this->state;
+    return this->_state;
 }
 
 std::ostream& nts::operator<<(std::ostream& s, Input& i)

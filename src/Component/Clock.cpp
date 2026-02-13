@@ -40,3 +40,18 @@ void nts::Clock::updateState()
 {
     this->_state = this->_nextState;
 }
+
+std::ostream& nts::operator<<(std::ostream& s, Clock& i)
+{
+    switch (i.compute(CLOCK_N_PINS)) {
+        case nts::True:
+            s << "1";
+            break;
+        case nts::False:
+            s << "0";
+            break;
+        default:
+            s << "U";
+    }
+    return s;
+}
