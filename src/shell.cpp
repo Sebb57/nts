@@ -100,12 +100,12 @@ void nts::Shell::ShellLoop()
 void nts::Shell::ShellSetValue()
 {
     std::size_t separator = this->line.find(ASSIGNMENT_OPERATOR);
-    if (separator == std::string::npos || this->line.find(ASSIGNMENT_OPERATOR, separator + 1) != std::string::npos)
-        return; //throw error
+    if (separator == std::string::npos || this->line.find(ASSIGNMENT_OPERATOR, separator + 1) != std::string::npos) {
+        std::cout << "incorrect input" << std::endl;
+        return;
+    }
     std::string name = this->line.substr(0, separator);
     std::string valueStr = this->line.substr(separator + 1);
-    if (std::atoi(valueStr.c_str()) < 0)
-        return; //throw error
 
     nts::Tristate value;
     if (valueStr == "0") {
@@ -125,6 +125,6 @@ void nts::Shell::ShellSetValue()
             }
         }
     }
-    // error trying to set non input
+    std::cout << "cannot set value" << std::endl;
 }
 
