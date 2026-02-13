@@ -21,6 +21,16 @@ void nts::NanoTekSpice::addComponent(const std::string& componentName, std::uniq
     this->_components[componentName] = std::move(component);
 }
 
+void nts::NanoTekSpice::addInput(const std::string& componentName, const nts::IComponent*& component)
+{
+    this->_inputs[componentName] = std::move(component);
+}
+
+void nts::NanoTekSpice::addOutput(const std::string& componentName, const nts::IComponent*& component)
+{
+    this->_outputs[componentName] = std::move(component);
+}
+
 bool nts::NanoTekSpice::containsComponent(const std::string& name)
 {
     return this->_components.find(name) != this->_components.end();

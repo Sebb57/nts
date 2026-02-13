@@ -13,6 +13,7 @@
 
 #include "IComponent.hpp"
 #include <exception>
+#include <map>
 #include <memory>
 #include <string>
 #include <unordered_map>
@@ -20,13 +21,20 @@
 
 namespace nts {
     class NanoTekSpice {
+        std::map<std::string, IComponent*> _inputs;
+        std::map<std::string, IComponent*> _outputs;
 
         public:
             std::unordered_map<std::string, std::unique_ptr<IComponent>> _components;
+
             void addComponent(const std::string& componentName, std::unique_ptr<IComponent> component);
+            void addInput(const std::string& componentName, IComponent* component);
+            void addOutput(const std::string& componentName, IComponent* component);
             bool containsComponent(const std::string& name);
             bool empty() { return this->_components.empty(); }
             IComponent* getComponent(const std::string& name);
+            const std::map<std::string, IComponent*> getInputs() const { return this->_inputs; };
+            const std::map<std::string, IComponent*> getOutputs() const { return this->_outputs; };
 
             class UndefinedComponentException : public std::exception {
                 public:

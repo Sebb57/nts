@@ -83,13 +83,11 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
         if (line == LINKS_STATEMENT)
             return;
 
-
         words = parseLine(line);
         if (words.size() == 0)
             continue;
-        if (words.size() != 2) {
+        if (words.size() != 2)
             throw BadArgumentNumber();
-        }
 
         try
         {
@@ -97,6 +95,10 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
 
             if (nano.containsComponent(words[1]))
                 throw nts::NanoTekSpice::UndefinedComponentException();
+            if (words[1] == "input" || words[1] == "clock")
+                nano.addInput(words[1], tmpComponent.get());
+            if (words[1] == "output")
+                nano.addOutput(words[1], tmpComponent.get());
             nano.addComponent(words[1], std::move(tmpComponent));
         }
         catch (nts::ComponentFactory::BadComponentTypeException& e)
