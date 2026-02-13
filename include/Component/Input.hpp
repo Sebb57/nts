@@ -14,15 +14,17 @@
     #define INPUT_N_PINS 1
 
 namespace nts {
-    class Input : public nts::AComponent {
+    class Input : public AComponent {
         nts::Tristate _state = nts::Undefined;
+        nts::Tristate _nextState = nts::Undefined;
+
         public:
             Input();
             ~Input() = default;
-            nts::Tristate compute(std::size_t pin) override;
-            void setState(nts::Tristate newState) {this->_state = newState;}
-            void simulate() override {}
-            void updateState() override {}
+            nts::Tristate compute(std::size_t pin) final;
+            void setState(nts::Tristate newState) {this->_nextState = newState;}
+            void simulate() final {}
+            void updateState() final {this->_state = this->_nextState;}
     };
     std::ostream& operator<<(std::ostream& s, Input& i);
 }
