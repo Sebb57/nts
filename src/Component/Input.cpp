@@ -12,3 +12,18 @@ nts::Tristate nts::Input::compute(std::size_t pin)
 
     return this->state;
 }
+
+std::ostream& nts::operator<<(std::ostream& s, Input& i)
+{
+    switch (i.compute(INPUT_N_PINS)) {
+        case nts::True:
+            s << "1";
+            break;
+        case nts::False:
+            s << "0";
+            break;
+        default:
+            s << "U";
+    }
+    return s;
+}

@@ -10,11 +10,12 @@
 
 #include "AComponent.hpp"
 #include "IComponent.hpp"
+#include "Input.hpp"
 
     #define CLOCK_N_PINS 1
 
 namespace nts{
-    class Clock : public nts::AComponent {
+    class Clock : public nts::Input {
         nts::Tristate _state = Undefined;
         nts::Tristate _nextState = Undefined;
 

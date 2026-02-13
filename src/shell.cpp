@@ -14,6 +14,7 @@
 #include <csignal>
 #include <sstream>
 #include "Input.hpp"
+#include "Output.hpp"
  
 void nts::Shell::ShellSignalHandler(int signal)
 {
@@ -48,8 +49,21 @@ void nts::Shell::ShellExit()
 
 void nts::Shell::ShellDisplay() 
 {
-    for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
-        std::cout << it->first << std::endl;
+    std::map<std::string, IComponent*> inputs = this->_Circuit.getInputs();
+    std::map<std::string, IComponent*> outputs = this->_Circuit.getOutputs();
+
+    std::cout << "input(s):" << std::endl;
+    for (auto it = inputs.begin(); it != inputs.end(); ++it) {
+        std::cout << "\t" << it->first << ": ";
+        if (auto* input = dynamic_cast<nts::Input*>(it->second))
+                std::cout << *input << std::endl;
+    }
+
+    std::cout << "output(s):" << std::endl;
+    for (auto it = outputs.begin(); it != outputs.end(); ++it) {
+        std::cout << "\t" << it->first << ": ";
+        if (auto* output = dynamic_cast<nts::Output*>(it->second))
+                std::cout << *output << std::endl;
     }
 }
 
@@ -97,13 +111,15 @@ void nts::Shell::ShellSetValue()
         value = nts::Undefined;
     }
 
-    for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
+    std::map<std::string, IComponent*> inputs = this->_Circuit.getInputs();
+    for (auto it = inputs.begin(); it != inputs.end(); ++it) {
         if (it->first == name) {
-            if (auto* input = dynamic_cast<nts::Input*>(it->second.get())) {
+            if (auto* input = dynamic_cast<nts::Input*>(it->second)) {
                 input->setState(value);
-                // input->print();
+                return;
             }
         }
     }
+    // error trying to set non input
 }
 

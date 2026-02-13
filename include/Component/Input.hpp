@@ -22,9 +22,9 @@ namespace nts {
             nts::Tristate compute(std::size_t pin) override;
             void setState(nts::Tristate newState) {this->state = newState;}
             void simulate() override {}
-            void updateState() final {}
-            // void print() {if (state == nts::True) std::cout << "true" << std::endl; else std::cout << "false/u" << std::endl;}
-        };
+            void updateState() override {}
+    };
+    std::ostream& operator<<(std::ostream& s, Input& i);
 }
 
 #endif /* INPUT_HPP_ */

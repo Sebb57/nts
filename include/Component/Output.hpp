@@ -22,7 +22,8 @@ namespace nts {
             nts::Tristate compute(std::size_t pin) final;
             void simulate() final {}
             void updateState() final {}
-        };
+    };
+    std::ostream& operator<<(std::ostream& s, Output& i);
 }
 
 #endif /* OUTPUT_HPP_ */

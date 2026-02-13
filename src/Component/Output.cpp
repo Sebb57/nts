@@ -10,5 +10,20 @@ nts::Tristate nts::Output::compute(std::size_t pin)
 {
     if (pin > OUTPUT_N_PINS)
         throw nts::OutOfRangeException();
-    return nts::getInputValue(this->pinLinks[OUTPUT_INPUT]);
+    return nts::getInputValue(this->pinLinks[OUTPUT_INPUT - 1]);
+}
+
+std::ostream& nts::operator<<(std::ostream& s, Output& i)
+{
+    switch (i.compute(OUTPUT_INPUT)) {
+        case nts::True:
+            s << "1";
+            break;
+        case nts::False:
+            s << "0";
+            break;
+        default:
+            s << "U";
+    }
+    return s;
 }
