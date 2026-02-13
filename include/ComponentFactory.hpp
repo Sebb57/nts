@@ -19,6 +19,9 @@
 #include "True.hpp"
 #include "False.hpp"
 #include "Output.hpp"
+#include "And.hpp"
+#include "Or.hpp"
+#include "Xor.hpp"
 
 namespace nts {
     template<typename T>

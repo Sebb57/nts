@@ -9,8 +9,6 @@
     #define AND_HPP_
 
 #include "AComponent.hpp"
-#include <unordered_map>
-
 
     #define AND_N_PINS 3
     #define AND_INPUT1 1

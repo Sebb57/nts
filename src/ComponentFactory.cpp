@@ -1,7 +1,4 @@
 #include "ComponentFactory.hpp"
-#include "And.hpp"
-#include "IComponent.hpp"
-#include <memory>
 
 std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>> nts::ComponentFactory::ctorList = {
     {"input", create<nts::Input>},
@@ -10,7 +7,9 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"false", create<nts::FalseComponent>},
     {"clock", create<nts::Clock>},
     {"not", create<nts::Not>},
-    {"and", create<nts::And>}
+    {"and", create<nts::And>},
+    {"or", create<nts::Or>},
+    {"xor", create<nts::Xor>},
 };
 
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(std::string type)
