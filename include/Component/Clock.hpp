@@ -22,7 +22,6 @@ namespace nts{
         public:
             Clock();
             nts::Tristate compute(std::size_t pin) final;
-            void setState(nts::Tristate newState) {this->_state = newState;}
             void simulate() final;
             void updateState() final;
     };

@@ -18,7 +18,7 @@ nts::Tristate nts::Clock::compute(std::size_t pin)
 {
     if (pin > CLOCK_N_PINS)
         throw nts::OutOfRangeException();
-    return nts::getInputValue(this->pinLinks[0]);
+    return this->_state;
 }
 
 void nts::Clock::simulate()
