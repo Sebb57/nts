@@ -87,7 +87,16 @@ void nts::Shell::ShellSetValue()
     std::string valueStr = this->line.substr(separator + 1);
     if (std::atoi(valueStr.c_str()) < 0)
         return; //throw error
-    nts::Tristate value = (valueStr == "0") ? nts::False : nts::True;
+
+    nts::Tristate value;
+    if (valueStr == "0") {
+        value = nts::False;
+    } else if (valueStr == "1") {
+        value = nts::True;
+    } else {
+        value = nts::Undefined;
+    }
+
     for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
         if (it->first == name) {
             if (auto* input = dynamic_cast<nts::Input*>(it->second.get())) {
