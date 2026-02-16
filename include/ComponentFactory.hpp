@@ -23,6 +23,7 @@
 #include "Or.hpp"
 #include "Xor.hpp"
 #include "4001.hpp"
+#include "4008.hpp"
 #include "4011.hpp"
 #include "4030.hpp"
 #include "4069.hpp"

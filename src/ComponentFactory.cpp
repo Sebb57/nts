@@ -11,6 +11,7 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"or", create<nts::Or>},
     {"xor", create<nts::Xor>},
     {"4001", create<nts::FourNor>},
+    {"4008", create<nts::Adder>},
     {"4011", create<nts::FourNand>},
     {"4030", create<nts::FourXor>},
     {"4069", create<nts::SixNot>},

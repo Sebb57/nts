@@ -23,6 +23,7 @@ add_library(core
     src/Component/Nand.cpp
     src/Component/Nor.cpp
     src/Component/4001.cpp
+    src/Component/4008.cpp
     src/Component/4011.cpp
     src/Component/4030.cpp
     src/Component/4069.cpp
