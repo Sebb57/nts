@@ -23,6 +23,7 @@
 #include "Or.hpp"
 #include "Xor.hpp"
 #include "4001.hpp"
+#include "4011.hpp"
 
 namespace nts {
     template<typename T>
