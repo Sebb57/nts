@@ -1,6 +1,5 @@
 #include "IComponent.hpp"
 #include "NanoTekSpice.hpp"
-#include "Nor.hpp"
 #include "4030.hpp"
 #include <vector>
 
