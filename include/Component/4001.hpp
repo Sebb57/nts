@@ -10,7 +10,6 @@
 
 #include "AComponent.hpp"
 #include "IComponent.hpp"
-#include "Nor.hpp"
 #include <memory>
 #include <vector>
 
@@ -36,13 +35,12 @@
 
 namespace nts {
     class FourNor : public nts::AComponent {
-        std::vector<std::unique_ptr<nts::Nor>> norArray;
-    public:    
-        FourNor();
-        ~FourNor() = default;
-        nts::Tristate compute(std::size_t pin) final;
-        void simulate() final {}
-        void updateState() final {}
+        public:
+            FourNor();
+            ~FourNor() = default;
+            nts::Tristate compute(std::size_t pin) final;
+            void simulate() final {}
+            void updateState() final {}
     };
 }
 

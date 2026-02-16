@@ -76,6 +76,11 @@ int nts::ntsBegin(std::string filePath)
         std::cerr << "Parser error: " << e.what() << std::endl;
         return FAILURE;
     }
+    catch (nts::OutOfRangeException& e)
+    {
+        std::cerr << "Parser error: " << e.what() << std::endl;
+        return FAILURE;
+    }
 
     nts::Shell shell = nts::Shell(nano);
     return shell.MainShellLoop();

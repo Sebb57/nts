@@ -9,6 +9,7 @@
     #define ACOMPONENT_HPP_
 
 #include "IComponent.hpp"
+#include "NanoTekSpice.hpp"
 #include <exception>
 #include <vector>
 
@@ -20,11 +21,6 @@ namespace nts {
         public:
             virtual ~AComponent() = default;
             virtual void setLink(std::size_t pin, nts::IComponent& other, std::size_t otherPin) final;
-    };
-
-    class OutOfRangeException : public std::exception {
-        public:
-            const char *what() const noexcept { return "Out of range"; }
     };
 }
 
