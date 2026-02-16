@@ -29,5 +29,12 @@ int main(const int ac, const char * const av[])
     }
     if (help(av[1]))
         return SUCCESS;
-    return nts::ntsBegin(av[1]);
+    try
+    {
+        return nts::ntsBegin(av[1]);
+    }
+    catch (...)
+    {
+        std::cerr << "An unknown error has occured" << std::endl;
+    }
 }
