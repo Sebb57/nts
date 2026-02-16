@@ -26,6 +26,7 @@
 #include "4011.hpp"
 #include "4030.hpp"
 #include "4071.hpp"
+#include "4081.hpp"
 
 namespace nts {
     template<typename T>
