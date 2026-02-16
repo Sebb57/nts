@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** NanoTekSpice
+** File description:
+** False.cpp
+*/
+
 #include "False.hpp" 
 
 nts::FalseComponent::FalseComponent()

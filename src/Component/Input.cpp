@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** NanoTekSpice
+** File description:
+** Input.cpp
+*/
+
 #include "Input.hpp"
 
 nts::Input::Input()

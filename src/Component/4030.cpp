@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** NanoTekSpice
+** File description:
+** 4030.cpp
+*/
+
 #include "IComponent.hpp"
 #include "NanoTekSpice.hpp"
 #include "Xor.hpp"

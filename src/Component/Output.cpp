@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** NanoTekSpice
+** File description:
+** Output.cpp
+*/
+
 #include "Output.hpp"
 #include "NanoTekSpice.hpp"
 

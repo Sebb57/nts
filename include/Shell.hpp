@@ -33,10 +33,10 @@ namespace nts {
         void ShellSetValue();
 
         std::map<std::string, void (Shell::*)()> shellCommands = {
-             {"exit", &Shell::ShellExit},
-             {"display", &Shell::ShellDisplay},
-             {"simulate", &Shell::ShellSimulate}, 
-             {"loop", &Shell::ShellLoop}
+            {"exit", &Shell::ShellExit},
+            {"display", &Shell::ShellDisplay},
+            {"simulate", &Shell::ShellSimulate}, 
+            {"loop", &Shell::ShellLoop}
         };
 
         public:
