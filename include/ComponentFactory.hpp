@@ -24,6 +24,7 @@
 #include "Xor.hpp"
 #include "4001.hpp"
 #include "4011.hpp"
+#include "4030.hpp"
 
 namespace nts {
     template<typename T>
