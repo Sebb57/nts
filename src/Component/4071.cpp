@@ -32,20 +32,20 @@ nts::Tristate nts::FourOr::compute(std::size_t pin)
 
     switch (pin) {
         case _4071_OUTPUT1:
-            value1 = nts::getInputValue(this->pinLinks[_4071_INPUT1_1 - 1]);
-            value2 = nts::getInputValue(this->pinLinks[_4071_INPUT1_2 - 1]);
+            value1 = nts::getInputValue(this->pinLinks[_4071_INPUT1_1 - 1], this);
+            value2 = nts::getInputValue(this->pinLinks[_4071_INPUT1_2 - 1], this);
             break;
         case _4071_OUTPUT2:
-            value1 = nts::getInputValue(this->pinLinks[_4071_INPUT2_1 - 1]);
-            value2 = nts::getInputValue(this->pinLinks[_4071_INPUT2_2 - 1]);
+            value1 = nts::getInputValue(this->pinLinks[_4071_INPUT2_1 - 1], this);
+            value2 = nts::getInputValue(this->pinLinks[_4071_INPUT2_2 - 1], this);
             break;
         case _4071_OUTPUT3:
-            value1 = nts::getInputValue(this->pinLinks[_4071_INPUT3_1 - 1]);
-            value2 = nts::getInputValue(this->pinLinks[_4071_INPUT3_2 - 1]);
+            value1 = nts::getInputValue(this->pinLinks[_4071_INPUT3_1 - 1], this);
+            value2 = nts::getInputValue(this->pinLinks[_4071_INPUT3_2 - 1], this);
             break;
         case _4071_OUTPUT4:
-            value1 = nts::getInputValue(this->pinLinks[_4071_INPUT4_1 - 1]);
-            value2 = nts::getInputValue(this->pinLinks[_4071_INPUT4_2 - 1]);
+            value1 = nts::getInputValue(this->pinLinks[_4071_INPUT4_1 - 1], this);
+            value2 = nts::getInputValue(this->pinLinks[_4071_INPUT4_2 - 1], this);
             break;
         default:
             return nts::Tristate::Undefined;

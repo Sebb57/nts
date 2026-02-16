@@ -22,8 +22,8 @@ nts::Tristate nts::And::compute(std::size_t pin)
     if (pin != AND_OUTPUT)
         return nts::Tristate::Undefined;
 
-    nts::Tristate value1 = nts::getInputValue(this->pinLinks[AND_INPUT1 - 1]);
-    nts::Tristate value2 = nts::getInputValue(this->pinLinks[AND_INPUT2 - 1]);
+    nts::Tristate value1 = nts::getInputValue(this->pinLinks[AND_INPUT1 - 1], this);
+    nts::Tristate value2 = nts::getInputValue(this->pinLinks[AND_INPUT2 - 1], this);
 
     return And::AndOperation(value1, value2);
 }

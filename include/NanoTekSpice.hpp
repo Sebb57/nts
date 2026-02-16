@@ -47,13 +47,18 @@ namespace nts {
             const char* what() const noexcept { return "Input has received multiple values"; }
     };
 
+    class InfiniteLoopException : public std::exception {
+        public:
+            const char* what() const noexcept { return "An infinite loop has been observed"; }
+    };
+
     class OutOfRangeException : public std::exception {
         public:
             const char *what() const noexcept { return "Out of range"; }
     };
 
     int ntsBegin(std::string filePath);
-    Tristate getInputValue(std::vector<Link> pinLinks);
+    Tristate getInputValue(std::vector<Link> pinLinks, const IComponent* component);
 }
 
 

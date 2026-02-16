@@ -22,8 +22,8 @@ nts::Tristate nts::Nand::compute(std::size_t pin)
     if (pin != NAND_OUTPUT)
         return nts::Tristate::Undefined;
 
-    nts::Tristate value1 = nts::getInputValue(this->pinLinks[NAND_INPUT1 - 1]);
-    nts::Tristate value2 = nts::getInputValue(this->pinLinks[NAND_INPUT2 - 1]);
+    nts::Tristate value1 = nts::getInputValue(this->pinLinks[NAND_INPUT1 - 1], this);
+    nts::Tristate value2 = nts::getInputValue(this->pinLinks[NAND_INPUT2 - 1], this);
 
     return Nand::NandOperation(value1, value2);
 }

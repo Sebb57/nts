@@ -59,12 +59,12 @@ nts::Tristate nts::Adder::compute(std::size_t pin)
 
     nts::Tristate a = nts::Tristate::Undefined;
     nts::Tristate b = nts::Tristate::Undefined;
-    nts::Tristate carry = nts::getInputValue(this->pinLinks[_4008_INPUTC1 - 1]);
+    nts::Tristate carry = nts::getInputValue(this->pinLinks[_4008_INPUTC1 - 1], this);
     nts::Adder::AddStruct addContext;
 
     for (int i = 0; i < 4; i++) {
-        a = nts::getInputValue(this->pinLinks[inputsAPin[i] - 1]);
-        b = nts::getInputValue(this->pinLinks[inputsBPin[i] - 1]);
+        a = nts::getInputValue(this->pinLinks[inputsAPin[i] - 1], this);
+        b = nts::getInputValue(this->pinLinks[inputsBPin[i] - 1], this);
 
         addContext = addBit(a, b, carry);
         if (pin == outputsPin[i])

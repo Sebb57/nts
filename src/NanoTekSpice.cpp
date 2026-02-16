@@ -44,12 +44,14 @@ nts::IComponent* nts::NanoTekSpice::getComponent(const std::string& name)
     return this->_components[name].get();
 }
 
-nts::Tristate nts::getInputValue(std::vector<Link> pinLinks)
+nts::Tristate nts::getInputValue(std::vector<Link> pinLinks, const IComponent* component)
 {
     nts::Tristate value = nts::Tristate::Undefined;
     nts::Tristate tmp = nts::Tristate::Undefined;
 
     for (nts::Link link: pinLinks) {
+        if (&link.component == component)
+            throw InfiniteLoopException();
         tmp = link.component.compute(link.pin);
         if (tmp != nts::Tristate::Undefined && value != nts::Tristate::Undefined)
             throw MultipleValuesToInputException();
@@ -83,5 +85,13 @@ int nts::ntsBegin(std::string filePath)
     }
 
     nts::Shell shell = nts::Shell(nano);
-    return shell.MainShellLoop();
+    try
+    {
+        return shell.MainShellLoop();
+    }
+    catch (nts::InfiniteLoopException& e)
+    {
+        std::cerr << std::endl << e.what() << std::endl;
+        return FAILURE;
+    }
 }

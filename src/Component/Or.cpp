@@ -22,8 +22,8 @@ nts::Tristate nts::Or::compute(std::size_t pin)
     if (pin != OR_OUTPUT)
         return nts::Tristate::Undefined;
 
-    nts::Tristate value1 = nts::getInputValue(this->pinLinks[OR_INPUT1 - 1]);
-    nts::Tristate value2 = nts::getInputValue(this->pinLinks[OR_INPUT2 - 1]);
+    nts::Tristate value1 = nts::getInputValue(this->pinLinks[OR_INPUT1 - 1], this);
+    nts::Tristate value2 = nts::getInputValue(this->pinLinks[OR_INPUT2 - 1], this);
 
     return Or::OrOperation(value1, value2);
 }

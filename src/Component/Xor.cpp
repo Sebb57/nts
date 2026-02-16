@@ -22,8 +22,8 @@ nts::Tristate nts::Xor::compute(std::size_t pin)
     if (pin != XOR_OUTPUT)
         return nts::Tristate::Undefined;
 
-    nts::Tristate value1 = nts::getInputValue(this->pinLinks[XOR_INPUT1 - 1]);
-    nts::Tristate value2 = nts::getInputValue(this->pinLinks[XOR_INPUT2 - 1]);
+    nts::Tristate value1 = nts::getInputValue(this->pinLinks[XOR_INPUT1 - 1], this);
+    nts::Tristate value2 = nts::getInputValue(this->pinLinks[XOR_INPUT2 - 1], this);
 
     return Xor::XorOperation(value1, value2);
 }

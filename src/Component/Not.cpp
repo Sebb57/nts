@@ -22,7 +22,7 @@ nts::Tristate nts::Not::compute(std::size_t pin)
     if (pin != NOT_OUTPUT)
         return nts::Tristate::Undefined;
 
-    nts::Tristate value = nts::getInputValue(this->pinLinks[NOT_INPUT - 1]);
+    nts::Tristate value = nts::getInputValue(this->pinLinks[NOT_INPUT - 1], this);
 
     return Not::NotOperation(value);
 }
