@@ -16,6 +16,12 @@ nts::Tristate nts::Not::compute(std::size_t pin)
         return nts::Tristate::Undefined;
 
     nts::Tristate value = nts::getInputValue(this->pinLinks[NOT_INPUT - 1]);
+
+    return Not::NotOperation(value);
+}
+
+nts::Tristate nts::Not::NotOperation(nts::Tristate value)
+{
     switch (value) {
         case nts::True:
             return nts::False;

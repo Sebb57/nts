@@ -20,9 +20,11 @@ namespace nts {
         public:
             Xor();
             ~Xor() = default;
-            nts::Tristate compute(std::size_t pin) final;
+            Tristate compute(std::size_t pin) final;
             void simulate() final {}
             void updateState() final {}
+
+            static Tristate XorOperation(Tristate value1, Tristate value2);
     };
 };
 

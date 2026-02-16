@@ -18,6 +18,11 @@ nts::Tristate nts::Xor::compute(std::size_t pin)
     nts::Tristate value1 = nts::getInputValue(this->pinLinks[XOR_INPUT1 - 1]);
     nts::Tristate value2 = nts::getInputValue(this->pinLinks[XOR_INPUT2 - 1]);
 
+    return Xor::XorOperation(value1, value2);
+}
+
+nts::Tristate nts::Xor::XorOperation(nts::Tristate value1, nts::Tristate value2)
+{
     if ((value1 == nts::Tristate::True && value2 == nts::Tristate::False) || 
         (value1 == nts::Tristate::False && value2 == nts::Tristate::True)
     )

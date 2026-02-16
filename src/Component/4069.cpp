@@ -1,5 +1,6 @@
 #include "IComponent.hpp"
 #include "NanoTekSpice.hpp"
+#include "Not.hpp"
 #include "4069.hpp"
 #include <vector>
 
@@ -44,12 +45,5 @@ nts::Tristate nts::SixNot::compute(std::size_t pin)
             return nts::Tristate::Undefined;
     }
 
-    switch (value) {
-        case nts::True:
-            return nts::False;
-        case nts::False:
-            return nts::True;
-        default:
-            return nts::Undefined;
-    }
+    return Not::NotOperation(value);
 }

@@ -1,4 +1,5 @@
 #include "IComponent.hpp"
+#include "Nand.hpp"
 #include "NanoTekSpice.hpp"
 #include "4011.hpp"
 #include <vector>
@@ -43,14 +44,5 @@ nts::Tristate nts::FourNand::compute(std::size_t pin)
             return nts::Tristate::Undefined;
     }
 
-    if ((value1 == nts::Tristate::False && value2 == nts::Tristate::False) ||
-        (value1 == nts::Tristate::True && value2 == nts::Tristate::False) || 
-        (value1 == nts::Tristate::False && value2 == nts::Tristate::True) ||
-        (value1 == nts::Tristate::Undefined && value2 == nts::Tristate::False) ||
-        (value1 == nts::Tristate::False && value2 == nts::Tristate::Undefined)
-    )
-        return nts::Tristate::True;
-    if (value1 == nts::Tristate::True && value2 == nts::Tristate::True)
-        return nts::Tristate::False;
-    return nts::Tristate::Undefined;
+    return Nand::NandOperation(value1, value2);
 }

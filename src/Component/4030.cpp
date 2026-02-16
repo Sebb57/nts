@@ -1,5 +1,6 @@
 #include "IComponent.hpp"
 #include "NanoTekSpice.hpp"
+#include "Xor.hpp"
 #include "4030.hpp"
 #include <vector>
 
@@ -43,13 +44,5 @@ nts::Tristate nts::FourXor::compute(std::size_t pin)
             return nts::Tristate::Undefined;
     }
 
-    if ((value1 == nts::Tristate::True && value2 == nts::Tristate::False) || 
-        (value1 == nts::Tristate::False && value2 == nts::Tristate::True)
-    )
-        return nts::Tristate::True;
-    if ((value1 == nts::Tristate::False && value2 == nts::Tristate::False) ||
-        (value1 == nts::Tristate::True && value2 == nts::Tristate::True)
-    )
-        return nts::Tristate::False;
-    return nts::Tristate::Undefined;
+    return Xor::XorOperation(value1, value2);
 }
