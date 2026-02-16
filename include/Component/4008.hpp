@@ -14,7 +14,6 @@
 #include <vector>
 
     #define _4008_N_PINS 16
-    #define _4008_N_NOR 4
     #define _4008_VSS 8
     #define _4008_VDD 16
 

@@ -24,6 +24,7 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"4069", create<nts::SixNot>},
     {"4071", create<nts::FourOr>},
     {"4081", create<nts::FourAnd>},
+    {"4512", create<nts::Selector>},
 };
 
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(std::string type)
