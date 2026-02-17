@@ -17,7 +17,7 @@ nts::Decoder::Decoder()
 
 nts::Tristate nts::Decoder::compute(std::size_t pin)
 {
-    if (pin > _4514_N_PINS || pin == _4514_VSS)
+    if (pin > _4514_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
 
     if (pin != _4514_OUTPUTS0 &&

@@ -18,7 +18,7 @@ nts::FourOr::FourOr()
 
 nts::Tristate nts::FourOr::compute(std::size_t pin)
 {
-    if (pin > _4071_N_PINS || pin == _4071_VSS)
+    if (pin > _4071_N_PINS || pin == 0)
     throw nts::OutOfRangeException();
     if (pin != _4071_OUTPUT1 &&
         pin != _4071_OUTPUT2 &&

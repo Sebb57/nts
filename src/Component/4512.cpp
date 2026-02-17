@@ -17,7 +17,7 @@ nts::Selector::Selector()
 
 nts::Tristate nts::Selector::compute(std::size_t pin)
 {
-    if (pin > _4512_N_PINS || pin == _4512_VSS)
+    if (pin > _4512_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     if (pin != _4512_OUTPUTZ)
         return nts::Tristate::Undefined;

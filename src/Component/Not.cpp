@@ -17,7 +17,7 @@ nts::Not::Not()
 
 nts::Tristate nts::Not::compute(std::size_t pin)
 {
-    if (pin > NOT_N_PINS)
+    if (pin > NOT_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     if (pin != NOT_OUTPUT)
         return nts::Tristate::Undefined;

@@ -18,7 +18,7 @@ nts::FourNand::FourNand()
 
 nts::Tristate nts::FourNand::compute(std::size_t pin)
 {
-    if (pin > _4011_N_PINS || pin == _4011_VSS)
+    if (pin > _4011_N_PINS || pin == 0)
     throw nts::OutOfRangeException();
     if (pin != _4011_OUTPUT1 &&
         pin != _4011_OUTPUT2 &&

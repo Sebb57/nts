@@ -26,7 +26,7 @@ nts::Rom::Rom()
 
 nts::Tristate nts::Rom::compute(std::size_t pin)
 {
-    if (pin > _2716_N_PINS || pin == _2716_VSS)
+    if (pin > _2716_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     if (pin != _2716_OUTPUTO0 &&
         pin != _2716_OUTPUTO1 &&

@@ -18,7 +18,7 @@ nts::SixNot::SixNot()
 
 nts::Tristate nts::SixNot::compute(std::size_t pin)
 {
-    if (pin > _4069_N_PINS || pin == _4069_VSS)
+    if (pin > _4069_N_PINS || pin == 0)
     throw nts::OutOfRangeException();
     if (pin != _4069_OUTPUT1 &&
         pin != _4069_OUTPUT2 &&

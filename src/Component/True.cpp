@@ -14,7 +14,7 @@ nts::TrueComponent::TrueComponent()
 
 nts::Tristate nts::TrueComponent::compute(std::size_t pin)
 {
-    if (pin > TRUE_N_PINS)
+    if (pin > TRUE_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     return nts::True;
 }

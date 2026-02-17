@@ -43,7 +43,7 @@ static nts::Adder::AddStruct addBit(nts::Tristate a, nts::Tristate b, nts::Trist
 
 nts::Tristate nts::Adder::compute(std::size_t pin)
 {
-    if (pin > _4008_N_PINS || pin == _4008_VSS)
+    if (pin > _4008_N_PINS || pin == 0)
     throw nts::OutOfRangeException();
     if (pin != _4008_OUTPUTS1 &&
         pin != _4008_OUTPUTS2 &&

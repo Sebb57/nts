@@ -17,7 +17,7 @@ nts::Nor::Nor()
 
 nts::Tristate nts::Nor::compute(std::size_t pin)
 {
-    if (pin > NOR_N_PINS)
+    if (pin > NOR_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     if (pin != NOR_OUTPUT)
         return nts::Tristate::Undefined;

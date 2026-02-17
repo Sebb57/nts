@@ -17,7 +17,7 @@ nts::Nand::Nand()
 
 nts::Tristate nts::Nand::compute(std::size_t pin)
 {
-    if (pin > NAND_N_PINS)
+    if (pin > NAND_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     if (pin != NAND_OUTPUT)
         return nts::Tristate::Undefined;

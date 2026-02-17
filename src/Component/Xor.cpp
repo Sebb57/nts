@@ -17,7 +17,7 @@ nts::Xor::Xor()
 
 nts::Tristate nts::Xor::compute(std::size_t pin)
 {
-    if (pin > XOR_N_PINS)
+    if (pin > XOR_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     if (pin != XOR_OUTPUT)
         return nts::Tristate::Undefined;

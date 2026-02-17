@@ -48,7 +48,7 @@ void nts::FlipFlop::simulate()
 
 nts::Tristate nts::FlipFlop::compute(std::size_t pin)
 {
-    if (pin > _4013_N_PINS || pin == _4013_VSS)
+    if (pin > _4013_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     switch (pin) {
         case _4013_Q1:

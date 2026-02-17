@@ -17,7 +17,7 @@ nts::And::And()
 
 nts::Tristate nts::And::compute(std::size_t pin)
 {
-    if (pin > AND_N_PINS)
+    if (pin > AND_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     if (pin != AND_OUTPUT)
         return nts::Tristate::Undefined;

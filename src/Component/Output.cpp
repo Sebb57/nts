@@ -15,7 +15,7 @@ nts::Output::Output()
 
 nts::Tristate nts::Output::compute(std::size_t pin)
 {
-    if (pin > OUTPUT_N_PINS)
+    if (pin > OUTPUT_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     return nts::getInputValue(this->pinLinks[OUTPUT_INPUT - 1], this);
 }

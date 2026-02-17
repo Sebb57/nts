@@ -17,7 +17,7 @@ nts::Or::Or()
 
 nts::Tristate nts::Or::compute(std::size_t pin)
 {
-    if (pin > OR_N_PINS)
+    if (pin > OR_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
     if (pin != OR_OUTPUT)
         return nts::Tristate::Undefined;

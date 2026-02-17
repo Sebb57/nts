@@ -18,7 +18,7 @@ nts::FourXor::FourXor()
 
 nts::Tristate nts::FourXor::compute(std::size_t pin)
 {
-    if (pin > _4030_N_PINS || pin == _4030_VSS)
+    if (pin > _4030_N_PINS || pin == 0)
     throw nts::OutOfRangeException();
     if (pin != _4030_OUTPUT1 &&
         pin != _4030_OUTPUT2 &&
