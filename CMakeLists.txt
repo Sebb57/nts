@@ -8,6 +8,7 @@ project(nanotekspice)
 add_library(core
     src/NanoTekSpice.cpp
     src/AComponent.cpp
+    src/IComponent.cpp
     src/parser/Parser.cpp
     src/shell.cpp
     src/ComponentFactory.cpp

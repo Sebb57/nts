@@ -17,6 +17,8 @@ namespace nts {
         False = false
     };
 
+    std::ostream& operator<<(std::ostream& s, const nts::Tristate& tristate);
+
     class IComponent;
 
     struct Link {
