@@ -5,8 +5,9 @@
 ** shell.cpp
 */
 
-#include "Shell.hpp"
 #include "IComponent.hpp"
+#include "NanoTekSpice.hpp"
+#include "Shell.hpp"
 #include <charconv>
 #include <map>
 #include <memory>
@@ -35,10 +36,18 @@ int nts::Shell::MainShellLoop()
             std::cout << "too many arguments" << std::endl;
             continue;
         }
-        if (this->shellCommands[this->line])
-            (this->*shellCommands[this->line])();
-        else 
-            ShellSetValue();
+        try
+        {
+            if (this->shellCommands[this->line])
+                (this->*shellCommands[this->line])();
+            else 
+                ShellSetValue();
+        }
+        catch (...)
+        {
+            std::cerr << nts::InfiniteLoopException().what() << std::endl;
+            return FAILURE;
+        }
     }
     return SUCCESS;
 }
