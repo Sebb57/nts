@@ -56,9 +56,9 @@ void nts::Parser::getLinks(std::ifstream& file, NanoTekSpice& nano)
             throw BadLinkSyntexException();
 
         if (!nano.containsComponent(match1[1].str()))
-            throw nts::NanoTekSpice::UndefinedComponentException();
+            throw nts::UndefinedComponentException();
         if (!nano.containsComponent(match2[1].str()))
-            throw nts::NanoTekSpice::UndefinedComponentException();
+            throw nts::UndefinedComponentException();
 
         nts::IComponent* component1 = nano.getComponent(match1[1].str());
         nts::IComponent* component2 = nano.getComponent(match2[1].str());
@@ -86,15 +86,18 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
         words = parseLine(line);
         if (words.size() == 0)
             continue;
-        if (words.size() != 2)
+        if (words.size() != 2) {
+
+            std::cout<<line<<std::endl;
             throw BadArgumentNumber();
+        }
 
         try
         {
             std::unique_ptr<nts::IComponent> tmpComponent = nts::ComponentFactory::createComponent(words[0]);
 
             if (nano.containsComponent(words[1]))
-                throw nts::NanoTekSpice::UndefinedComponentException();
+                throw nts::AlreadySetComponent();
             if (words[0] == "input" || words[0] == "clock")
                 nano.addInput(words[1], tmpComponent.get());
             if (words[0] == "output")

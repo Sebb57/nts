@@ -36,25 +36,36 @@ namespace nts {
             const std::map<std::string, IComponent*> getInputs() const { return this->_inputs; };
             const std::map<std::string, IComponent*> getOutputs() const { return this->_outputs; };
 
-            class UndefinedComponentException : public std::exception {
-                public:
-                    const char* what() const noexcept { return "Link to undefined component"; }
-            };
+        };
+
+    class NanoTekSpiceException : public std::exception {
+        public:
+            virtual const char* what() const noexcept = 0;
     };
 
-    class MultipleValuesToInputException : public std::exception {
+    class AlreadySetComponent : public NanoTekSpiceException {
         public:
-            const char* what() const noexcept { return "Input has received multiple values"; }
+            const char* what() const noexcept final { return "Components can't have the same name"; }
     };
 
-    class InfiniteLoopException : public std::exception {
+    class UndefinedComponentException : public NanoTekSpiceException {
         public:
-            const char* what() const noexcept { return "An infinite loop has been observed"; }
+            const char* what() const noexcept final { return "Link to undefined component"; }
     };
 
-    class OutOfRangeException : public std::exception {
+    class MultipleValuesToInputException : public NanoTekSpiceException {
         public:
-            const char *what() const noexcept { return "Out of range"; }
+            const char* what() const noexcept final { return "Input has received multiple values"; }
+    };
+
+    class InfiniteLoopException : public NanoTekSpiceException {
+        public:
+            const char* what() const noexcept final { return "An infinite loop has been observed"; }
+    };
+
+    class OutOfRangeException : public NanoTekSpiceException {
+        public:
+            const char* what() const noexcept final { return "Out of range"; }
     };
 
     int ntsBegin(std::string filePath);

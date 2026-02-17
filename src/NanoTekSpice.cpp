@@ -16,7 +16,7 @@
 void nts::NanoTekSpice::addComponent(const std::string& componentName, std::unique_ptr<nts::IComponent> component)
 {
     if (this->containsComponent(componentName))
-        throw nts::NanoTekSpice::UndefinedComponentException();
+        throw nts::AlreadySetComponent();
 
     this->_components[componentName] = std::move(component);
 }
@@ -39,7 +39,7 @@ bool nts::NanoTekSpice::containsComponent(const std::string& name)
 nts::IComponent* nts::NanoTekSpice::getComponent(const std::string& name)
 {
     if (!this->containsComponent(name))
-        throw nts::NanoTekSpice::UndefinedComponentException();
+        throw nts::UndefinedComponentException();
 
     return this->_components[name].get();
 }
@@ -73,12 +73,7 @@ int nts::ntsBegin(std::string filePath)
         std::cerr << "Parser error: " << e.what() << std::endl;
         return FAILURE;
     }
-    catch (nts::NanoTekSpice::UndefinedComponentException& e)
-    {
-        std::cerr << "Parser error: " << e.what() << std::endl;
-        return FAILURE;
-    }
-    catch (nts::OutOfRangeException& e)
+    catch (nts::NanoTekSpiceException& e)
     {
         std::cerr << "Parser error: " << e.what() << std::endl;
         return FAILURE;
