@@ -45,7 +45,7 @@ int nts::Shell::MainShellLoop()
         }
         catch (...)
         {
-            std::cerr << nts::InfiniteLoopException().what() << std::endl;
+            std::cerr << std::endl << nts::InfiniteLoopException().what() << std::endl;
             return FAILURE;
         }
     }
