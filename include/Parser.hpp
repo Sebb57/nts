@@ -32,7 +32,7 @@ namespace nts {
 
             class NoChipsetsStatementException : public ParserException {
                 public:
-                    const char* what() const noexcept override { return (std::string(CHIPSETS_STATEMENT) + " has to be at the beginning of the configuration file").c_str(); }
+                    const char* what() const noexcept override { return "'.chipsets:' has to be at the beginning of the configuration file"; }
             };
 
             class BadArgumentNumber : public ParserException {
@@ -56,7 +56,7 @@ namespace nts {
 
             class NoLinksStatementException : public ParserException {
                 public:
-                    const char* what() const noexcept override { return (std::string(LINKS_STATEMENT) + " has to be in the configuration file").c_str(); }
+                    const char* what() const noexcept override { return "'.links:' has to be in the configuration file"; }
             };
 
             class BadLinkSyntexException : public ParserException {
