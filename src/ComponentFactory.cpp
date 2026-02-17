@@ -6,7 +6,6 @@
 */
 
 #include "ComponentFactory.hpp"
-#include "4013.hpp"
 
 std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>> nts::ComponentFactory::ctorList = {
     {"input", create<nts::Input>},
@@ -18,16 +17,17 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"and", create<nts::And>},
     {"or", create<nts::Or>},
     {"xor", create<nts::Xor>},
+    {"2716", create<nts::Rom>},
     {"4001", create<nts::FourNor>},
     {"4008", create<nts::Adder>},
     {"4011", create<nts::FourNand>},
+    {"4013", create<nts::FlipFlop>},
     {"4030", create<nts::FourXor>},
     {"4069", create<nts::SixNot>},
     {"4071", create<nts::FourOr>},
     {"4081", create<nts::FourAnd>},
     {"4512", create<nts::Selector>},
     {"4514", create<nts::Decoder>},
-    {"4013", create<nts::FlipFlop>},
 };
 
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(std::string type)

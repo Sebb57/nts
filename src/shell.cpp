@@ -17,6 +17,7 @@
 #include "Clock.hpp"
 #include "Input.hpp"
 #include "Output.hpp"
+#include "2716.hpp"
 
 void nts::Shell::ShellSignalHandler(int signal)
 {
@@ -42,6 +43,11 @@ int nts::Shell::MainShellLoop()
                 (this->*shellCommands[this->line])();
             else 
                 ShellSetValue();
+        }
+        catch (nts::Rom::RomFileNotFoundException& e)
+        {
+            std::cerr << e.what() << std::endl;
+            return FAILURE;
         }
         catch (...)
         {
