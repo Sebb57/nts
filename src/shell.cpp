@@ -104,7 +104,7 @@ void nts::Shell::ShellSetValue()
 {
     std::size_t separator = this->line.find(ASSIGNMENT_OPERATOR);
     if (separator == std::string::npos || this->line.find(ASSIGNMENT_OPERATOR, separator + 1) != std::string::npos) {
-        std::cout << "incorrect input" << std::endl;
+        std::cerr << "Incorrect input" << std::endl;
         return;
     }
     std::string name = this->line.substr(0, separator);
@@ -128,6 +128,6 @@ void nts::Shell::ShellSetValue()
             }
         }
     }
-    std::cout << "cannot set value" << std::endl;
+    std::cerr << "Cannot set value" << std::endl;
 }
 
