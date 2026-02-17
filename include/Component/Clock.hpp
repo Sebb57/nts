@@ -15,16 +15,11 @@
     #define CLOCK_N_PINS 1
 
 namespace nts{
-    class Clock : public AComponent {
-        nts::Tristate _state = Undefined;
-        nts::Tristate _nextState = Undefined;
-
+    class Clock : public Input {
         public:
             Clock();
             nts::Tristate compute(std::size_t pin) final;
-            void setState(nts::Tristate newState) {this->_nextState = newState;}
             void simulate() final;
-            void updateState() final;
     };
     std::ostream& operator<<(std::ostream& s, Clock& i);
 }

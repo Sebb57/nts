@@ -39,11 +39,6 @@ void nts::Clock::simulate()
     }
 }
 
-void nts::Clock::updateState()
-{
-    this->_state = this->_nextState;
-}
-
 std::ostream& nts::operator<<(std::ostream& s, Clock& i)
 {
     switch (i.compute(CLOCK_N_PINS)) {
