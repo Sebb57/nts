@@ -39,6 +39,14 @@ nts::Tristate nts::Rom::compute(std::size_t pin)
     )
         return nts::Tristate::Undefined;
 
+    nts::Tristate ceb = nts::getInputValue(this->pinLinks[_2716_INPUTCEB - 1], this);
+    if (ceb)
+        return nts::Tristate::Undefined;
+
+    nts::Tristate oeb = nts::getInputValue(this->pinLinks[_2716_INPUTOEB - 1], this);
+    if (oeb)
+        return nts::Tristate::Undefined;
+
     std::size_t inputsPin[] = { _2716_INPUTA0, _2716_INPUTA1, _2716_INPUTA2, _2716_INPUTA3, _2716_INPUTA4, _2716_INPUTA5,
                                 _2716_INPUTA6, _2716_INPUTA7, _2716_INPUTA8, _2716_INPUTA9, _2716_INPUTA10 };
 
