@@ -6,6 +6,7 @@
 */
 
 #include "ComponentFactory.hpp"
+#include "4017.hpp"
 
 std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()>> nts::ComponentFactory::ctorList = {
     {"input", create<nts::Input>},
@@ -28,6 +29,7 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"4081", create<nts::FourAnd>},
     {"4512", create<nts::Selector>},
     {"4514", create<nts::Decoder>},
+    {"4017", create<nts::Johnson>}
 };
 
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(std::string type)
