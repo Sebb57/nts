@@ -71,7 +71,7 @@ void nts::Shell::ShellDisplay()
     std::cout << "tick: " << this->_Circuit.getTick() << std::endl;
     std::cout << "input(s):" << std::endl;
     for (auto it = inputs.begin(); it != inputs.end(); ++it) {
-        std::cout << "\t" << it->first << ": ";
+        std::cout << "  " << it->first << ": ";
         std::cout << it->second->compute(1) << std::endl;
     }
 
