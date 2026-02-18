@@ -26,26 +26,19 @@
     #define _4017_OUTPUT8 9
     #define _4017_OUTPUT9 11
 
+    #define _4017_CARRY 12
+
     #define _4017_CLOCK_ENABLED 13
     #define _4017_CLOCK 14
     #define _4017_RESET 15
 
 namespace nts {
     class Johnson : public nts::AComponent {
-        nts::Tristate Q0 = nts::Tristate::Undefined;
-        nts::Tristate Q1 = nts::Tristate::Undefined;
-        nts::Tristate Q2 = nts::Tristate::Undefined;
-        nts::Tristate Q3 = nts::Tristate::Undefined;
-        nts::Tristate Q4 = nts::Tristate::Undefined;
-        nts::Tristate Q5 = nts::Tristate::Undefined;
-        nts::Tristate Q6 = nts::Tristate::Undefined;
-        nts::Tristate Q7 = nts::Tristate::Undefined;
-        nts::Tristate Q8 = nts::Tristate::Undefined;
-        nts::Tristate Q9 = nts::Tristate::Undefined;
         nts::Tristate MR = nts::Tristate::Undefined;
         nts::Tristate clockEnabled = nts::Tristate::Undefined;
-
-        nts::Tristate pins[10] = {this->Q0, this->Q1, this->Q2, this->Q3, this->Q4, this->Q5, this->Q6, this->Q7, this->Q8, this->Q9};
+        nts::Tristate prevClock = nts::Tristate::Undefined;
+        nts::Tristate pins[10] = {nts::Tristate::Undefined};
+        int active = 0;
 
         public:
             Johnson();
