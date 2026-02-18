@@ -6,6 +6,7 @@
 */
 
 #include "NanoTekSpice.hpp"
+#include "Output.hpp"
 #include "Parser.hpp"
 #include "Shell.hpp"
 #include <memory>
@@ -51,7 +52,9 @@ nts::Tristate nts::getInputValue(std::vector<Link> pinLinks, const IComponent* c
 
     for (nts::Link link: pinLinks) {
         if (&link.component == component)
-            throw InfiniteLoopException();
+        throw InfiniteLoopException();
+        if (dynamic_cast<nts::Output*>(&link.component))
+            continue;
         tmp = link.component.compute(link.pin);
         if (tmp != nts::Tristate::Undefined && value != nts::Tristate::Undefined)
             throw MultipleValuesToInputException();
