@@ -23,6 +23,7 @@ namespace nts {
     class NanoTekSpice {
         std::map<std::string, IComponent*> _inputs;
         std::map<std::string, IComponent*> _outputs;
+        std::size_t tick = 0;
 
         public:
             std::unordered_map<std::string, std::unique_ptr<IComponent>> _components;
@@ -35,6 +36,8 @@ namespace nts {
             IComponent* getComponent(const std::string& name);
             const std::map<std::string, IComponent*> getInputs() const { return this->_inputs; };
             const std::map<std::string, IComponent*> getOutputs() const { return this->_outputs; };
+            std::size_t getTick() {return this->tick;}
+            void incrTick() {this->tick += 1;}
 
         };
 

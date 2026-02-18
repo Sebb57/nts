@@ -68,6 +68,7 @@ void nts::Shell::ShellDisplay()
     std::map<std::string, IComponent*> inputs = this->_Circuit.getInputs();
     std::map<std::string, IComponent*> outputs = this->_Circuit.getOutputs();
 
+    std::cout << "tick: " << this->_Circuit.getTick() << std::endl;
     std::cout << "input(s):" << std::endl;
     for (auto it = inputs.begin(); it != inputs.end(); ++it) {
         std::cout << "\t" << it->first << ": ";
@@ -83,6 +84,7 @@ void nts::Shell::ShellDisplay()
 
 void nts::Shell::ShellSimulate()
 {
+    this->_Circuit.incrTick();
     for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
         it->second->simulate();
     }
