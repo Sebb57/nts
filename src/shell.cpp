@@ -77,7 +77,7 @@ void nts::Shell::ShellDisplay()
 
     std::cout << "output(s):" << std::endl;
     for (auto it = outputs.begin(); it != outputs.end(); ++it) {
-        std::cout << "\t" << it->first << ": ";
+        std::cout << "  " << it->first << ": ";
         std::cout << it->second->compute(1) << std::endl;
     }
 }
