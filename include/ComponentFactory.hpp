@@ -22,17 +22,20 @@
 #include "And.hpp"
 #include "Or.hpp"
 #include "Xor.hpp"
+#include "Logger.hpp"
 #include "2716.hpp"
 #include "4001.hpp"
 #include "4008.hpp"
 #include "4011.hpp"
 #include "4013.hpp"
+#include "4017.hpp"
 #include "4030.hpp"
 #include "4069.hpp"
 #include "4071.hpp"
 #include "4081.hpp"
 #include "4512.hpp"
 #include "4514.hpp"
+#include "4801.hpp"
 
 namespace nts {
     template<typename T>
