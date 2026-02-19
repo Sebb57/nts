@@ -36,7 +36,7 @@
 
 namespace nts {
     class FourAnd : public nts::AComponent {
-        std::vector<std::unique_ptr<And>> _ands;
+        std::vector<std::unique_ptr<IComponent>> _ands;
 
         public:
             FourAnd();
