@@ -77,6 +77,8 @@ void nts::Shell::ShellDisplay()
 
     std::cout << "output(s):" << std::endl;
     for (auto it = outputs.begin(); it != outputs.end(); ++it) {
+        if (!dynamic_cast<nts::Output*>(it->second))
+            continue;
         std::cout << "  " << it->first << ": ";
         std::cout << it->second->compute(1) << std::endl;
     }

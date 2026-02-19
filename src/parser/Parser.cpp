@@ -100,7 +100,7 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
                 throw nts::AlreadySetComponent();
             if (words[0] == "input" || words[0] == "clock")
                 nano.addInput(words[1], tmpComponent.get());
-            if (words[0] == "output")
+            if (words[0] == "output" || words[0] == "logger")
                 nano.addOutput(words[1], tmpComponent.get());
             nano.addComponent(words[1], std::move(tmpComponent));
         }

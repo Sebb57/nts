@@ -25,6 +25,16 @@ void nts::Logger::simulate(std::size_t tick)
     this->lastComputedTick = tick;
     this->_isProcessing = true;
 
+    std::size_t inputPins[] = { LOGGER_INPUT_INHIBIT, LOGGER_INPUTCL,
+                                LOGGER_INPUTI1, LOGGER_INPUTI2, LOGGER_INPUTI4, LOGGER_INPUTI8,
+                                LOGGER_INPUTI16, LOGGER_INPUTI32, LOGGER_INPUTI64, LOGGER_INPUTI128 };
+
+    this->_isProcessing = true;
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+    this->_isProcessing = false;
+
     std::ofstream file;
 
     nts::Tristate inhibit = getInputValue(this->pinLinks[LOGGER_INPUT_INHIBIT - 1], this);
