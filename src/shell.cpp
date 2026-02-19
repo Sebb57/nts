@@ -88,6 +88,7 @@ void nts::Shell::ShellSimulate()
 
     this->_Circuit.incrTick();
     std::size_t tick = this->_Circuit.getTick();
+
     for (auto it = outputs.begin(); it != outputs.end(); ++it) {
         it->second->simulate(tick);
     }

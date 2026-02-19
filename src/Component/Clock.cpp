@@ -26,6 +26,13 @@ void nts::Clock::simulate(std::size_t tick)
     if (this->lastComputedTick == tick)
         return;
 
+    this->lastComputedTick = tick;
+
+    if (this->_state != this->_nextState) {
+        this->_state = this->_nextState;
+        return;
+    }
+
     switch (this->_state) {
         case nts::True:
             this->_state = nts::False;
@@ -37,8 +44,7 @@ void nts::Clock::simulate(std::size_t tick)
             this->_state = nts::Undefined;
             break;
     }
-
-    this->lastComputedTick = tick;
+    this->_nextState = this->_state;
 }
 
 std::ostream& nts::operator<<(std::ostream& s, Clock& i)
