@@ -53,3 +53,18 @@ nts::Tristate nts::FourXor::compute(std::size_t pin)
 
     return Xor::XorOperation(value1, value2);
 }
+
+void nts::FourXor::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4030_INPUT1_1, _4030_INPUT1_2, _4030_INPUT2_1, _4030_INPUT2_2,
+                                _4030_INPUT3_1, _4030_INPUT3_2, _4030_INPUT4_1, _4030_INPUT4_2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

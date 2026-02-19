@@ -41,3 +41,17 @@ nts::Tristate nts::And::AndOperation(nts::Tristate value1, nts::Tristate value2)
         return nts::Tristate::False;
     return nts::Tristate::Undefined;
 }
+
+void nts::And::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { AND_INPUT1, AND_INPUT2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

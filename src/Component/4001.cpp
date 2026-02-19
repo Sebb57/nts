@@ -53,3 +53,18 @@ nts::Tristate nts::FourNor::compute(std::size_t pin)
 
     return Nor::NorOperation(value1, value2);
 }
+
+void nts::FourNor::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4001_INPUT1_1, _4001_INPUT1_2, _4001_INPUT2_1, _4001_INPUT2_2,
+                                _4001_INPUT3_1, _4001_INPUT3_2, _4001_INPUT4_1, _4001_INPUT4_2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

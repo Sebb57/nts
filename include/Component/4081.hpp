@@ -8,6 +8,7 @@
 #ifndef _4081_HPP_
     #define _4081_HPP_
 
+#include "And.hpp"
 #include "AComponent.hpp"
 #include "IComponent.hpp"
 #include <memory>
@@ -35,12 +36,13 @@
 
 namespace nts {
     class FourAnd : public nts::AComponent {
+        std::vector<std::unique_ptr<And>> _ands;
+
         public:
             FourAnd();
             ~FourAnd() = default;
             nts::Tristate compute(std::size_t pin) final;
-            void simulate() final {}
-            void updateState() final {}
+            void simulate(std::size_t tick) final;
     };
 }
 

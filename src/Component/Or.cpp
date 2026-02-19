@@ -28,6 +28,20 @@ nts::Tristate nts::Or::compute(std::size_t pin)
     return Or::OrOperation(value1, value2);
 }
 
+void nts::Or::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { OR_INPUT1, OR_INPUT2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}
+
 nts::Tristate nts::Or::OrOperation(nts::Tristate value1, nts::Tristate value2)
 {
     if ((value1 == nts::Tristate::True && value2 == nts::Tristate::True) ||

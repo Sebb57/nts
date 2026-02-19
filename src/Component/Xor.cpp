@@ -28,6 +28,20 @@ nts::Tristate nts::Xor::compute(std::size_t pin)
     return Xor::XorOperation(value1, value2);
 }
 
+void nts::Xor::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { XOR_INPUT1, XOR_INPUT2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}
+
 nts::Tristate nts::Xor::XorOperation(nts::Tristate value1, nts::Tristate value2)
 {
     if ((value1 == nts::Tristate::True && value2 == nts::Tristate::False) || 

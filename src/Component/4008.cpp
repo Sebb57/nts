@@ -73,3 +73,19 @@ nts::Tristate nts::Adder::compute(std::size_t pin)
     }
     return carry;
 }
+
+void nts::Adder::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4008_INPUTA1, _4008_INPUTA2, _4008_INPUTA3, _4008_INPUTA4,
+                                _4008_INPUTB1, _4008_INPUTB2, _4008_INPUTB3, _4008_INPUTB4,
+                                _4008_INPUTC1 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

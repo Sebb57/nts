@@ -74,3 +74,18 @@ nts::Tristate nts::Decoder::compute(std::size_t pin)
         }
     return nts::Tristate::Undefined;
 }
+
+void nts::Decoder::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4514_INPUTA, _4514_INPUTB, _4514_INPUTC, _4514_INPUTD,
+                                _4514_INPUT_INHIBIT, _4514_INPUT_STROBE };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

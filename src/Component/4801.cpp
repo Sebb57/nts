@@ -85,3 +85,19 @@ nts::Tristate nts::Ram::compute(std::size_t pin)
 
     return nts::Tristate::Undefined;
 }
+
+void nts::Ram::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4801_INPUTA0, _4801_INPUTA1, _4801_INPUTA2, _4801_INPUTA3,
+                                _4801_INPUTA4, _4801_INPUTA5, _4801_INPUTA6, _4801_INPUTA7,
+                                _4801_INPUTCEB, _4801_INPUTNC, _4801_INPUTOEB, _4801_INPUTWEB };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

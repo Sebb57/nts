@@ -21,8 +21,7 @@ namespace nts {
             Nor();
             ~Nor() = default;
             nts::Tristate compute(std::size_t pin) final;
-            void simulate() final {}
-            void updateState() final {}
+            void simulate(std::size_t tick) final;
 
             static Tristate NorOperation(Tristate value1, Tristate value2);
     };

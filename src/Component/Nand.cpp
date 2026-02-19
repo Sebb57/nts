@@ -28,6 +28,20 @@ nts::Tristate nts::Nand::compute(std::size_t pin)
     return Nand::NandOperation(value1, value2);
 }
 
+void nts::Nand::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { NAND_INPUT1, NAND_INPUT2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}
+
 nts::Tristate nts::Nand::NandOperation(nts::Tristate value1, nts::Tristate value2)
 {
     if (value1 == nts::Tristate::True && value2 == nts::Tristate::True)

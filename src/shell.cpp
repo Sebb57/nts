@@ -84,12 +84,12 @@ void nts::Shell::ShellDisplay()
 
 void nts::Shell::ShellSimulate()
 {
+    auto outputs = this->_Circuit.getOutputs();
+
     this->_Circuit.incrTick();
-    for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
-        it->second->simulate();
-    }
-    for (auto it = this->_Circuit._components.begin(); it != this->_Circuit._components.end(); ++it) {
-        it->second->updateState();
+    std::size_t tick = this->_Circuit.getTick();
+    for (auto it = outputs.begin(); it != outputs.end(); ++it) {
+        it->second->simulate(tick);
     }
 }
 

@@ -17,6 +17,7 @@ namespace nts {
     class AComponent : public IComponent {
         protected:
             std::vector<std::vector<Link>> pinLinks;
+            std::size_t lastComputedTick = 0;
 
         public:
             virtual ~AComponent() = default;

@@ -54,3 +54,17 @@ nts::Tristate nts::SixNot::compute(std::size_t pin)
 
     return Not::NotOperation(value);
 }
+
+void nts::SixNot::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4069_INPUT1, _4069_INPUT2, _4069_INPUT3, _4069_INPUT4, _4069_INPUT5, _4069_INPUT6 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

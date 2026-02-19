@@ -28,6 +28,20 @@ nts::Tristate nts::Nor::compute(std::size_t pin)
     return Nor::NorOperation(value1, value2);
 }
 
+void nts::Nor::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { NOR_INPUT1, NOR_INPUT2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}
+
 nts::Tristate nts::Nor::NorOperation(nts::Tristate value1, nts::Tristate value2)
 {
     if ((value1 == nts::Tristate::True && value2 == nts::Tristate::True) ||

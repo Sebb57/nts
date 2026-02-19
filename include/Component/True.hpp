@@ -18,8 +18,7 @@ namespace nts {
             TrueComponent();
             ~TrueComponent() = default;
             nts::Tristate compute(std::size_t pin) final;
-            void simulate() final {}
-            void updateState() final {}
+            void simulate(std::size_t tick) final {(void) tick;}
         };
 }
 

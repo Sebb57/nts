@@ -8,7 +8,7 @@ nts::FlipFlop::FlipFlop()
     this->pinLinks = std::vector<std::vector<nts::Link>>(_4013_N_PINS);
 }
 
-void nts::FlipFlop::setData(nts::Tristate& q, nts::Tristate& qb, nts::Tristate clock, nts::Tristate reset, nts::Tristate set, nts::Tristate data)
+void nts::FlipFlop::setData(nts::Tristate& q, nts::Tristate& qb, nts::Tristate prevClock, nts::Tristate currClock, nts::Tristate reset, nts::Tristate set, nts::Tristate data)
 {
     if (reset == nts::True && set == nts::False) {
         q = nts::False;
@@ -25,25 +25,10 @@ void nts::FlipFlop::setData(nts::Tristate& q, nts::Tristate& qb, nts::Tristate c
         qb = nts::True; 
         return;
     }
-    if (Not::NotOperation(clock) == nts::False && clock == nts::True) {
+    if (prevClock == nts::False && currClock == nts::True) {
         q = data;
         qb = nts::Not::NotOperation(data);
     }
-}
-
-void nts::FlipFlop::simulate()
-{
-    nts::Tristate clock1 = nts::getInputValue(this->pinLinks[_4013_CLOCK1 - 1], this);
-    nts::Tristate reset1 = nts::getInputValue(this->pinLinks[_4013_RESET1 - 1], this);
-    nts::Tristate set1 = nts::getInputValue(this->pinLinks[_4013_SET1 - 1], this);
-    nts::Tristate data1 = nts::getInputValue(this->pinLinks[_4013_DATA1 - 1], this);
-    setData(this->Q1, this->QB1, clock1, reset1, set1, data1);
-
-    nts::Tristate clock2 = nts::getInputValue(this->pinLinks[_4013_CLOCK2 - 1], this);
-    nts::Tristate reset2 = nts::getInputValue(this->pinLinks[_4013_RESET2 - 1], this);
-    nts::Tristate set2 = nts::getInputValue(this->pinLinks[_4013_SET2 - 1], this);
-    nts::Tristate data2 = nts::getInputValue(this->pinLinks[_4013_DATA2 - 1], this);
-    setData(this->Q2, this->QB2, clock2, reset2, set2, data2);
 }
 
 nts::Tristate nts::FlipFlop::compute(std::size_t pin)
@@ -62,4 +47,33 @@ nts::Tristate nts::FlipFlop::compute(std::size_t pin)
         default:
             return nts::Tristate::Undefined;
     }
+}
+
+void nts::FlipFlop::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4013_CLOCK1, _4013_CLOCK2, _4013_RESET1, _4013_RESET1,
+                                _4013_SET1, _4013_SET2, _4013_DATA1, _4013_DATA2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    nts::Tristate clock1 = nts::getInputValue(this->pinLinks[_4013_CLOCK1 - 1], this);
+    nts::Tristate reset1 = nts::getInputValue(this->pinLinks[_4013_RESET1 - 1], this);
+    nts::Tristate set1 = nts::getInputValue(this->pinLinks[_4013_SET1 - 1], this);
+    nts::Tristate data1 = nts::getInputValue(this->pinLinks[_4013_DATA1 - 1], this);
+    setData(this->Q1, this->QB1, this->_prevClock1, clock1, reset1, set1, data1);
+
+    nts::Tristate clock2 = nts::getInputValue(this->pinLinks[_4013_CLOCK2 - 1], this);
+    nts::Tristate reset2 = nts::getInputValue(this->pinLinks[_4013_RESET2 - 1], this);
+    nts::Tristate set2 = nts::getInputValue(this->pinLinks[_4013_SET2 - 1], this);
+    nts::Tristate data2 = nts::getInputValue(this->pinLinks[_4013_DATA2 - 1], this);
+    setData(this->Q2, this->QB2, this->_prevClock2, clock2, reset2, set2, data2);
+
+    this->_prevClock1 = clock1;
+    this->_prevClock2 = clock2;
+    this->lastComputedTick = tick;
 }

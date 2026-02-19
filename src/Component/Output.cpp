@@ -20,6 +20,17 @@ nts::Tristate nts::Output::compute(std::size_t pin)
     return nts::getInputValue(this->pinLinks[OUTPUT_INPUT - 1], this);
 }
 
+void nts::Output::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    for (auto link: this->pinLinks[OUTPUT_INPUT - 1])
+        link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}
+
 std::ostream& nts::operator<<(std::ostream& s, Output& i)
 {
     switch (i.compute(OUTPUT_INPUT)) {

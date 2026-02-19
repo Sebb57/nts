@@ -32,25 +32,23 @@
     #define _4013_DATA2 9
     #define _4013_SET2 8
 
-
 namespace nts {
-    class FlipFlop : public nts::AComponent {
-        nts::Tristate Q1 = nts::Tristate::Undefined;
-        nts::Tristate QB1 = nts::Tristate::Undefined;
+    class FlipFlop : public AComponent {
+        Tristate Q1 = Tristate::Undefined;
+        Tristate QB1 = Tristate::Undefined;
+        Tristate _prevClock1 = Tristate::Undefined;
 
-        nts::Tristate Q2 = nts::Tristate::Undefined;
-        nts::Tristate QB2 = nts::Tristate::Undefined;
+        Tristate Q2 = Tristate::Undefined;
+        Tristate QB2 = Tristate::Undefined;
+        Tristate _prevClock2 = Tristate::Undefined;
 
         public:
             FlipFlop();
             ~FlipFlop() = default;
-            nts::Tristate compute(std::size_t pin) final;
-            void simulate() final;
-            void updateState() final {}
-            void setData(nts::Tristate&, nts::Tristate&, nts::Tristate, nts::Tristate, nts::Tristate, nts::Tristate);
+            Tristate compute(std::size_t pin) final;
+            void simulate(std::size_t tick) final;
+            void setData(Tristate&, Tristate&, Tristate, Tristate, Tristate, Tristate, Tristate);
     };
 }
 
-
 #endif /* _4013_HPP_ */
-

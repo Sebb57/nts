@@ -14,6 +14,20 @@
 nts::FourAnd::FourAnd()
 {
     this->pinLinks = std::vector<std::vector<nts::Link>>(_4081_N_PINS);
+    // this->_ands = std::vector<std::unique_ptr<And>>(_4081_N_AND);
+
+    // std::vector<std::vector<std::size_t>> inputPins { {_4081_INPUT1_1, _4081_INPUT1_2}, {_4081_INPUT2_1, _4081_INPUT2_2}, {_4081_INPUT3_1, _4081_INPUT3_2}, {_4081_INPUT4_1, _4081_INPUT4_2} };
+    // std::vector<std::size_t> outputPins { _4081_OUTPUT1, _4081_OUTPUT2, _4081_OUTPUT3, _4081_OUTPUT4 };
+    // std::vector<std::size_t> andInputPins { AND_INPUT1, AND_INPUT2 };
+
+    // for (std::size_t i = 0; i < _4081_N_AND; i++) {
+    //     for (std::size_t j = 0; j < 2; j++) {
+    //         this->setLink(inputPins[i][j], *this->_ands[i].get(), andInputPins[j]);
+    //         this->_ands[i]->setLink(andInputPins[j], *this, inputPins[i][j]);
+    //     }
+    //     this->setLink(outputPins[i], *this->_ands[i].get(), AND_OUTPUT);
+    //     this->_ands[i]->setLink(AND_OUTPUT, *this, outputPins[i]);
+    // }
 }
 
 nts::Tristate nts::FourAnd::compute(std::size_t pin)
@@ -52,4 +66,19 @@ nts::Tristate nts::FourAnd::compute(std::size_t pin)
     }
 
     return And::AndOperation(value1, value2);
+}
+
+void nts::FourAnd::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4081_INPUT1_1, _4081_INPUT1_2, _4081_INPUT2_1, _4081_INPUT2_2,
+                                _4081_INPUT3_1, _4081_INPUT3_2, _4081_INPUT4_1, _4081_INPUT4_2 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
 }

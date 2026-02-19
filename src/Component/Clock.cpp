@@ -21,22 +21,24 @@ nts::Tristate nts::Clock::compute(std::size_t pin)
     return this->_state;
 }
 
-void nts::Clock::simulate()
+void nts::Clock::simulate(std::size_t tick)
 {
-    if (this->_state != this->_nextState)
+    if (this->lastComputedTick == tick)
         return;
 
     switch (this->_state) {
         case nts::True:
-            this->_nextState = nts::False;
+            this->_state = nts::False;
             break;
         case nts::False:
-            this->_nextState = nts::True;
+            this->_state = nts::True;
             break;
         default:
-            this->_nextState = nts::Undefined;
+            this->_state = nts::Undefined;
             break;
     }
+
+    this->lastComputedTick = tick;
 }
 
 std::ostream& nts::operator<<(std::ostream& s, Clock& i)

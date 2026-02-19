@@ -49,3 +49,19 @@ nts::Tristate nts::Selector::compute(std::size_t pin)
 
     return nts::getInputValue(this->pinLinks[dataPins[n] - 1], this);
 }
+
+void nts::Selector::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _4512_INPUT_INHIBIT, _4512_INPUTOEB, _4512_INPUTA, _4512_INPUTB, _4512_INPUTC, 
+                                _4512_INPUTX0, _4512_INPUTX1, _4512_INPUTX2, _4512_INPUTX3,
+                                _4512_INPUTX4, _4512_INPUTX5, _4512_INPUTX6, _4512_INPUTX7 };
+
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

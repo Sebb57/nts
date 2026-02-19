@@ -50,8 +50,7 @@ namespace nts {
             Rom();
             ~Rom() = default;
             nts::Tristate compute(std::size_t pin) final;
-            void simulate() final {}
-            void updateState() final {}
+            void simulate(std::size_t tick) final;
 
             class RomFileNotFoundException : public std::exception {
                 public:

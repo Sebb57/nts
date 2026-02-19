@@ -76,3 +76,18 @@ nts::Tristate nts::Rom::compute(std::size_t pin)
     }
     return nts::Tristate::Undefined;
 }
+
+void nts::Rom::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    std::size_t inputPins[] = { _2716_INPUTA0, _2716_INPUTA1, _2716_INPUTA2, _2716_INPUTA3, _2716_INPUTA4, _2716_INPUTA5,
+                                _2716_INPUTA6, _2716_INPUTA7, _2716_INPUTA8, _2716_INPUTA9, _2716_INPUTA10 };
+    
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}

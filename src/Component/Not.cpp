@@ -27,6 +27,17 @@ nts::Tristate nts::Not::compute(std::size_t pin)
     return Not::NotOperation(value);
 }
 
+void nts::Not::simulate(std::size_t tick)
+{
+    if (this->lastComputedTick == tick)
+        return;
+
+    for (auto link: this->pinLinks[NOT_INPUT - 1])
+        link.component.simulate(tick);
+
+    this->lastComputedTick = tick;
+}
+
 nts::Tristate nts::Not::NotOperation(nts::Tristate value)
 {
     switch (value) {

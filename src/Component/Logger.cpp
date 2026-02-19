@@ -16,8 +16,12 @@ nts::Logger::Logger()
     this->pinLinks = std::vector<std::vector<nts::Link>>(LOGGER_N_PINS);
 }
 
-void nts::Logger::simulate()
+void nts::Logger::simulate(std::size_t tick)
 {
+    if (this->lastComputedTick == tick)
+        return;
+    this->lastComputedTick = tick;
+
     std::ofstream file;
 
     nts::Tristate inhibit = getInputValue(this->pinLinks[LOGGER_INPUT_INHIBIT - 1], this);
