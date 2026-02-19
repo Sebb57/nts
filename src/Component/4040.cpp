@@ -47,8 +47,8 @@ void nts::Counter::simulate(std::size_t tick)
 
     this->_isProcessing = true;
     for (std::size_t inputPin: inputPins)
-    for (auto link: this->pinLinks[inputPin - 1])
-    link.component.simulate(tick);
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
 
     nts::Tristate clock = nts::getInputValue(this->pinLinks[_4040_CLOCK - 1], this);
     nts::Tristate reset = nts::getInputValue(this->pinLinks[_4040_RESET - 1], this);
