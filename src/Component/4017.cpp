@@ -11,7 +11,7 @@ nts::Johnson::Johnson()
 
 nts::Tristate nts::Johnson::compute(std::size_t pin)
 {
-    if (pin > _4017_N_PINS || pin == _4017_VSS || pin == _4017_VDD)
+    if (pin > _4017_N_PINS || pin == _4017_VSS || pin == _4017_VDD || pin == 0)
         throw nts::OutOfRangeException();
 
     if (pin == _4017_CARRY)
@@ -44,11 +44,14 @@ nts::Tristate nts::Johnson::compute(std::size_t pin)
 
 void nts::Johnson::simulate(std::size_t tick)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (this->lastComputedTick == tick)
         return;
 
     std::size_t inputPins[] = { _4017_CLOCK_ENABLED, _4017_CLOCK, _4017_RESET };
 
+    this->_isProcessing = true;
     for (std::size_t inputPin: inputPins)
         for (auto link: this->pinLinks[inputPin - 1])
             link.component.simulate(tick);
@@ -63,5 +66,6 @@ void nts::Johnson::simulate(std::size_t tick)
         this->active = (this->active + 1) % 10;
     this->prevClock = clock;
 
+    this->_isProcessing = false;
     this->lastComputedTick = tick;
 }

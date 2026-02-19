@@ -15,18 +15,28 @@ nts::Output::Output()
 
 nts::Tristate nts::Output::compute(std::size_t pin)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (pin > OUTPUT_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
-    return nts::getInputValue(this->pinLinks[OUTPUT_INPUT - 1], this);
+
+    this->_isProcessing = true;
+    Tristate res = nts::getInputValue(this->pinLinks[OUTPUT_INPUT - 1], this);
+    this->_isProcessing = false;
+    return res;
 }
 
 void nts::Output::simulate(std::size_t tick)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (this->lastComputedTick == tick)
         return;
 
+    this->_isProcessing = true;
     for (auto link: this->pinLinks[OUTPUT_INPUT - 1])
         link.component.simulate(tick);
+    this->_isProcessing = false;
 
     this->lastComputedTick = tick;
 }

@@ -19,25 +19,33 @@ nts::Tristate nts::Nand::compute(std::size_t pin)
 {
     if (pin > NAND_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (pin != NAND_OUTPUT)
         return nts::Tristate::Undefined;
 
+    this->_isProcessing = true;
     nts::Tristate value1 = nts::getInputValue(this->pinLinks[NAND_INPUT1 - 1], this);
     nts::Tristate value2 = nts::getInputValue(this->pinLinks[NAND_INPUT2 - 1], this);
+    this->_isProcessing = false;
 
     return Nand::NandOperation(value1, value2);
 }
 
 void nts::Nand::simulate(std::size_t tick)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (this->lastComputedTick == tick)
         return;
 
     std::size_t inputPins[] = { NAND_INPUT1, NAND_INPUT2 };
 
+    this->_isProcessing = true;
     for (std::size_t inputPin: inputPins)
         for (auto link: this->pinLinks[inputPin - 1])
             link.component.simulate(tick);
+    this->_isProcessing = false;
 
     this->lastComputedTick = tick;
 }

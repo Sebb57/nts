@@ -18,6 +18,7 @@ namespace nts {
         protected:
             std::vector<std::vector<Link>> pinLinks;
             std::size_t lastComputedTick = 0;
+            bool _isProcessing = false;
 
         public:
             virtual ~AComponent() = default;

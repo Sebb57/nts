@@ -19,25 +19,33 @@ nts::Tristate nts::Nor::compute(std::size_t pin)
 {
     if (pin > NOR_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (pin != NOR_OUTPUT)
         return nts::Tristate::Undefined;
 
+    this->_isProcessing = true;
     nts::Tristate value1 = nts::getInputValue(this->pinLinks[NOR_INPUT1 - 1], this);
     nts::Tristate value2 = nts::getInputValue(this->pinLinks[NOR_INPUT2 - 1], this);
+    this->_isProcessing = false;
 
     return Nor::NorOperation(value1, value2);
 }
 
 void nts::Nor::simulate(std::size_t tick)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (this->lastComputedTick == tick)
         return;
 
     std::size_t inputPins[] = { NOR_INPUT1, NOR_INPUT2 };
 
+    this->_isProcessing = true;
     for (std::size_t inputPin: inputPins)
         for (auto link: this->pinLinks[inputPin - 1])
             link.component.simulate(tick);
+    this->_isProcessing = false;
 
     this->lastComputedTick = tick;
 }

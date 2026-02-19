@@ -44,7 +44,9 @@ static nts::Adder::AddStruct addBit(nts::Tristate a, nts::Tristate b, nts::Trist
 nts::Tristate nts::Adder::compute(std::size_t pin)
 {
     if (pin > _4008_N_PINS || pin == 0)
-    throw nts::OutOfRangeException();
+        throw nts::OutOfRangeException();
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (pin != _4008_OUTPUTS1 &&
         pin != _4008_OUTPUTS2 &&
         pin != _4008_OUTPUTS3 &&
@@ -52,6 +54,7 @@ nts::Tristate nts::Adder::compute(std::size_t pin)
         pin != _4008_OUTPUTCO
     )
         return nts::Tristate::Undefined;
+    this->_isProcessing = true;
 
     std::size_t inputsAPin[] = { _4008_INPUTA1, _4008_INPUTA2, _4008_INPUTA3, _4008_INPUTA4 };
     std::size_t inputsBPin[] = { _4008_INPUTB1, _4008_INPUTB2, _4008_INPUTB3, _4008_INPUTB4 };
@@ -67,15 +70,20 @@ nts::Tristate nts::Adder::compute(std::size_t pin)
         b = nts::getInputValue(this->pinLinks[inputsBPin[i] - 1], this);
 
         addContext = addBit(a, b, carry);
-        if (pin == outputsPin[i])
+        if (pin == outputsPin[i]) {
+            this->_isProcessing = false;
             return addContext.res;
+        }
         carry = addContext.carry;
     }
+    this->_isProcessing = false;
     return carry;
 }
 
 void nts::Adder::simulate(std::size_t tick)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (this->lastComputedTick == tick)
         return;
 
@@ -83,9 +91,11 @@ void nts::Adder::simulate(std::size_t tick)
                                 _4008_INPUTB1, _4008_INPUTB2, _4008_INPUTB3, _4008_INPUTB4,
                                 _4008_INPUTC1 };
 
+    this->_isProcessing = true;
     for (std::size_t inputPin: inputPins)
         for (auto link: this->pinLinks[inputPin - 1])
             link.component.simulate(tick);
+    this->_isProcessing = false;
 
     this->lastComputedTick = tick;
 }

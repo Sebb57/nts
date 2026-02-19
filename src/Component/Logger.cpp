@@ -18,19 +18,25 @@ nts::Logger::Logger()
 
 void nts::Logger::simulate(std::size_t tick)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (this->lastComputedTick == tick)
         return;
     this->lastComputedTick = tick;
+    this->_isProcessing = true;
 
     std::ofstream file;
 
     nts::Tristate inhibit = getInputValue(this->pinLinks[LOGGER_INPUT_INHIBIT - 1], this);
-    if (inhibit)
+    if (inhibit) {
+        this->_isProcessing = false;
         return;
+    }
 
     nts::Tristate clock = getInputValue(this->pinLinks[LOGGER_INPUTCL - 1], this);
     if (!(this->_prevClock == Tristate::False && clock == Tristate::True)) {
         this->_prevClock = clock;
+        this->_isProcessing = false;
         return;
     }
     this->_prevClock = clock;
@@ -48,6 +54,7 @@ void nts::Logger::simulate(std::size_t tick)
         cBit = nts::getInputValue(this->pinLinks[inputsPin[i] - 1], this);
         if (cBit == nts::Tristate::Undefined) {
             file.close();
+            this->_isProcessing = false;
             return;
         }
         if (cBit == nts::Tristate::True)
@@ -56,6 +63,7 @@ void nts::Logger::simulate(std::size_t tick)
 
     file.put(c);
     file.close();
+    this->_isProcessing = false;
 }
 
 nts::Tristate nts::Logger::compute(std::size_t pin)

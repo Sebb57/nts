@@ -28,6 +28,8 @@ nts::Tristate nts::Rom::compute(std::size_t pin)
 {
     if (pin > _2716_N_PINS || pin == 0)
         throw nts::OutOfRangeException();
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (pin != _2716_OUTPUTO0 &&
         pin != _2716_OUTPUTO1 &&
         pin != _2716_OUTPUTO2 &&
@@ -39,13 +41,14 @@ nts::Tristate nts::Rom::compute(std::size_t pin)
     )
         return nts::Tristate::Undefined;
 
-    nts::Tristate ceb = nts::getInputValue(this->pinLinks[_2716_INPUTCEB - 1], this);
-    if (ceb)
-        return nts::Tristate::Undefined;
+    this->_isProcessing = true;
 
+    nts::Tristate ceb = nts::getInputValue(this->pinLinks[_2716_INPUTCEB - 1], this);
     nts::Tristate oeb = nts::getInputValue(this->pinLinks[_2716_INPUTOEB - 1], this);
-    if (oeb)
+    if (ceb || oeb) {
+        this->_isProcessing = false;
         return nts::Tristate::Undefined;
+    }
 
     std::size_t inputsPin[] = { _2716_INPUTA0, _2716_INPUTA1, _2716_INPUTA2, _2716_INPUTA3, _2716_INPUTA4, _2716_INPUTA5,
                                 _2716_INPUTA6, _2716_INPUTA7, _2716_INPUTA8, _2716_INPUTA9, _2716_INPUTA10 };
@@ -55,8 +58,10 @@ nts::Tristate nts::Rom::compute(std::size_t pin)
 
     for (int i = 0; i < 11; i++) {
         a = nts::getInputValue(this->pinLinks[inputsPin[i] - 1], this);
-        if (a == nts::Tristate::Undefined)
+        if (a == nts::Tristate::Undefined) {
+            this->_isProcessing = false;
             return nts::Tristate::Undefined;
+        }
         if (a == nts::Tristate::True)
             address += 1 << i;
     }
@@ -66,6 +71,7 @@ nts::Tristate nts::Rom::compute(std::size_t pin)
     std::size_t outputsPin[] = { _2716_OUTPUTO0, _2716_OUTPUTO1, _2716_OUTPUTO2, _2716_OUTPUTO3,
                                 _2716_OUTPUTO4, _2716_OUTPUTO5, _2716_OUTPUTO6, _2716_OUTPUTO7 };
 
+    this->_isProcessing = false;
     for (int i = 0; i < 8; i++) {
         if (pin == outputsPin[i]) {
             res = (res >> i) & 1;
@@ -79,15 +85,19 @@ nts::Tristate nts::Rom::compute(std::size_t pin)
 
 void nts::Rom::simulate(std::size_t tick)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (this->lastComputedTick == tick)
         return;
 
     std::size_t inputPins[] = { _2716_INPUTA0, _2716_INPUTA1, _2716_INPUTA2, _2716_INPUTA3, _2716_INPUTA4, _2716_INPUTA5,
                                 _2716_INPUTA6, _2716_INPUTA7, _2716_INPUTA8, _2716_INPUTA9, _2716_INPUTA10 };
-    
+
+    this->_isProcessing = true;
     for (std::size_t inputPin: inputPins)
         for (auto link: this->pinLinks[inputPin - 1])
             link.component.simulate(tick);
+    this->_isProcessing = false;
 
     this->lastComputedTick = tick;
 }

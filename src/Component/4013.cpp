@@ -51,12 +51,15 @@ nts::Tristate nts::FlipFlop::compute(std::size_t pin)
 
 void nts::FlipFlop::simulate(std::size_t tick)
 {
+    if (this->_isProcessing)
+        throw nts::InfiniteLoopException();
     if (this->lastComputedTick == tick)
         return;
 
     std::size_t inputPins[] = { _4013_CLOCK1, _4013_CLOCK2, _4013_RESET1, _4013_RESET1,
                                 _4013_SET1, _4013_SET2, _4013_DATA1, _4013_DATA2 };
 
+    this->_isProcessing = true;
     for (std::size_t inputPin: inputPins)
         for (auto link: this->pinLinks[inputPin - 1])
             link.component.simulate(tick);
@@ -72,7 +75,8 @@ void nts::FlipFlop::simulate(std::size_t tick)
     nts::Tristate set2 = nts::getInputValue(this->pinLinks[_4013_SET2 - 1], this);
     nts::Tristate data2 = nts::getInputValue(this->pinLinks[_4013_DATA2 - 1], this);
     setData(this->Q2, this->QB2, this->_prevClock2, clock2, reset2, set2, data2);
-
+    
+    this->_isProcessing = false;
     this->_prevClock1 = clock1;
     this->_prevClock2 = clock2;
     this->lastComputedTick = tick;
