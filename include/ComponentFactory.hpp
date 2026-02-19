@@ -36,6 +36,7 @@
 #include "4512.hpp"
 #include "4514.hpp"
 #include "4801.hpp"
+#include "4040.hpp"
 
 namespace nts {
     template<typename T>

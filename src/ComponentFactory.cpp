@@ -30,7 +30,8 @@ std::unordered_map<std::string, std::function<std::unique_ptr<nts::IComponent>()
     {"4081", create<nts::FourAnd>},
     {"4512", create<nts::Selector>},
     {"4514", create<nts::Decoder>},
-    {"4801", create<nts::Ram>}
+    {"4801", create<nts::Ram>},
+    {"4040", create<nts::Counter>},
 };
 
 std::unique_ptr<nts::IComponent> nts::ComponentFactory::createComponent(std::string type)
