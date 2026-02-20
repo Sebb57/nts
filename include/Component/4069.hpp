@@ -14,8 +14,9 @@
 #include <vector>
 
     #define _4069_N_PINS 14
-    #define _4069_N_AND 4
+    #define _4069_N_NOT 6
     #define _4069_VSS 7
+    #define _4069_VDD 14
 
     #define _4069_INPUT1 1
     #define _4069_OUTPUT1 2
@@ -37,6 +38,8 @@
 
 namespace nts {
     class SixNot : public nts::AComponent {
+        std::vector<std::unique_ptr<IComponent>> _nots;
+
         public:
             SixNot();
             ~SixNot() = default;

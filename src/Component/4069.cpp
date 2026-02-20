@@ -5,6 +5,7 @@
 ** 4069.cpp
 */
 
+#include "ComponentFactory.hpp"
 #include "IComponent.hpp"
 #include "NanoTekSpice.hpp"
 #include "Not.hpp"
@@ -14,50 +15,58 @@
 nts::SixNot::SixNot()
 {
     this->pinLinks = std::vector<std::vector<nts::Link>>(_4069_N_PINS);
+    this->_nots = std::vector<std::unique_ptr<IComponent>>(_4069_N_NOT);
+
+    std::vector<std::size_t> inputPins { _4069_INPUT1, _4069_INPUT2, _4069_INPUT3, _4069_INPUT4, _4069_INPUT5, _4069_INPUT6 };
+    std::vector<std::size_t> outputPins { _4069_OUTPUT1, _4069_OUTPUT2, _4069_OUTPUT3, _4069_OUTPUT4, _4069_OUTPUT5, _4069_OUTPUT6 };
+
+    for (std::size_t i = 0; i < _4069_N_NOT; i++) {
+        this->_nots[i] = std::move(ComponentFactory::createComponent("not"));
+        this->_nots[i]->setLink(NOT_INPUT, *this, inputPins[i]);
+        this->setLink(outputPins[i], *this->_nots[i].get(), NOT_OUTPUT);
+    }
 }
 
 nts::Tristate nts::SixNot::compute(std::size_t pin)
 {
-    if (pin > _4069_N_PINS || pin == 0)
+    if (pin > _4069_N_PINS || pin == _4069_VSS || pin == _4069_VDD || pin == 0)
         throw nts::OutOfRangeException();
+    if (pin == _4069_INPUT1 ||
+        pin == _4069_INPUT2 ||
+        pin == _4069_INPUT3 ||
+        pin == _4069_INPUT4 ||
+        pin == _4069_INPUT5 ||
+        pin == _4069_INPUT6)
+        return getInputValue(this->pinLinks[pin - 1], this);
     if (this->_isProcessing)
         throw nts::InfiniteLoopException();
-    if (pin != _4069_OUTPUT1 &&
-        pin != _4069_OUTPUT2 &&
-        pin != _4069_OUTPUT3 &&
-        pin != _4069_OUTPUT4
-    )
-        return nts::Tristate::Undefined;
     this->_isProcessing = true;
 
-    nts::Tristate value = nts::Tristate::Undefined;
+    nts::Tristate res = nts::Tristate::Undefined;
 
     switch (pin) {
         case _4069_OUTPUT1:
-            value = nts::getInputValue(this->pinLinks[_4069_INPUT1 - 1], this);
+            res = this->_nots[0]->compute(NOT_OUTPUT);
             break;
         case _4069_OUTPUT2:
-            value = nts::getInputValue(this->pinLinks[_4069_INPUT2 - 1], this);
+            res = this->_nots[1]->compute(NOT_OUTPUT);
             break;
         case _4069_OUTPUT3:
-            value = nts::getInputValue(this->pinLinks[_4069_INPUT3 - 1], this);
+            res = this->_nots[2]->compute(NOT_OUTPUT);
             break;
         case _4069_OUTPUT4:
-            value = nts::getInputValue(this->pinLinks[_4069_INPUT4 - 1], this);
+            res = this->_nots[3]->compute(NOT_OUTPUT);
             break;
         case _4069_OUTPUT5:
-            value = nts::getInputValue(this->pinLinks[_4069_INPUT5 - 1], this);
+            res = this->_nots[4]->compute(NOT_OUTPUT);
             break;
         case _4069_OUTPUT6:
-            value = nts::getInputValue(this->pinLinks[_4069_INPUT6 - 1], this);
+            res = this->_nots[5]->compute(NOT_OUTPUT);
             break;
-        default:
-            this->_isProcessing = false;
-            return nts::Tristate::Undefined;
     }
 
     this->_isProcessing = false;
-    return Not::NotOperation(value);
+    return res;
 }
 
 void nts::SixNot::simulate(std::size_t tick)
