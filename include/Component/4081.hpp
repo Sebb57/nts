@@ -8,7 +8,6 @@
 #ifndef _4081_HPP_
     #define _4081_HPP_
 
-#include "And.hpp"
 #include "AComponent.hpp"
 #include "IComponent.hpp"
 #include <memory>
@@ -17,6 +16,7 @@
     #define _4081_N_PINS 14
     #define _4081_N_AND 4
     #define _4081_VSS 7
+    #define _4081_VDD 14
 
     #define _4081_INPUT1_1 1
     #define _4081_INPUT1_2 2

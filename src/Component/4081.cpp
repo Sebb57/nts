@@ -31,7 +31,7 @@ nts::FourAnd::FourAnd()
 
 nts::Tristate nts::FourAnd::compute(std::size_t pin)
 {
-    if (pin > _4081_N_PINS || pin == 0)
+    if (pin > _4081_N_PINS || pin == _4081_VSS || pin == _4081_VDD || pin == 0)
         throw nts::OutOfRangeException();
     if (pin == _4081_INPUT1_1 ||
         pin == _4081_INPUT1_2 ||
@@ -44,12 +44,6 @@ nts::Tristate nts::FourAnd::compute(std::size_t pin)
         return getInputValue(this->pinLinks[pin - 1], this);
     if (this->_isProcessing)
         throw nts::InfiniteLoopException();
-    if (pin != _4081_OUTPUT1 &&
-        pin != _4081_OUTPUT2 &&
-        pin != _4081_OUTPUT3 &&
-        pin != _4081_OUTPUT4
-    )
-        return nts::Tristate::Undefined;
 
     nts::Tristate res = nts::Tristate::Undefined;
 
@@ -67,12 +61,9 @@ nts::Tristate nts::FourAnd::compute(std::size_t pin)
         case _4081_OUTPUT4:
             res = this->_ands[3]->compute(AND_OUTPUT);
             break;
-        default:
-            res = nts::Tristate::Undefined;
-            break;
     }
-    this->_isProcessing = false;
 
+    this->_isProcessing = false;
     return res;
 }
 

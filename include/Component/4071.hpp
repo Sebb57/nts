@@ -16,6 +16,7 @@
     #define _4071_N_PINS 14
     #define _4071_N_OR 4
     #define _4071_VSS 7
+    #define _4071_VDD 14
 
     #define _4071_INPUT1_1 1
     #define _4071_INPUT1_2 2
@@ -35,6 +36,8 @@
 
 namespace nts {
     class FourOr : public nts::AComponent {
+        std::vector<std::unique_ptr<IComponent>> _ors;
+
         public:
             FourOr();
             ~FourOr() = default;
