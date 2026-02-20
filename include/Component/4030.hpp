@@ -16,6 +16,7 @@
     #define _4030_N_PINS 14
     #define _4030_N_XOR 4
     #define _4030_VSS 7
+    #define _4030_VDD 14
 
     #define _4030_INPUT1_1 1
     #define _4030_INPUT1_2 2
@@ -35,6 +36,8 @@
 
 namespace nts {
     class FourXor : public nts::AComponent {
+        std::vector<std::unique_ptr<IComponent>> _xors;
+
         public:
             FourXor();
             ~FourXor() = default;
