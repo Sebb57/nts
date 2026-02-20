@@ -16,6 +16,7 @@
     #define _4011_N_PINS 14
     #define _4011_N_NAND 4
     #define _4011_VSS 7
+    #define _4011_VDD 14
 
     #define _4011_INPUT1_1 1
     #define _4011_INPUT1_2 2
@@ -35,6 +36,8 @@
 
 namespace nts {
     class FourNand : public nts::AComponent {
+        std::vector<std::unique_ptr<IComponent>> _nands;
+
         public:
             FourNand();
             ~FourNand() = default;
