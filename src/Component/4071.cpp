@@ -50,16 +50,16 @@ nts::Tristate nts::FourOr::compute(std::size_t pin)
     this->_isProcessing = true;
     switch (pin) {
         case _4071_OUTPUT1:
-            res = this->_ors[0]->compute(AND_OUTPUT);
+            res = this->_ors[0]->compute(OR_OUTPUT);
             break;
         case _4071_OUTPUT2:
-            res = this->_ors[1]->compute(AND_OUTPUT);
+            res = this->_ors[1]->compute(OR_OUTPUT);
             break;
         case _4071_OUTPUT3:
-            res = this->_ors[2]->compute(AND_OUTPUT);
+            res = this->_ors[2]->compute(OR_OUTPUT);
             break;
         case _4071_OUTPUT4:
-            res = this->_ors[3]->compute(AND_OUTPUT);
+            res = this->_ors[3]->compute(OR_OUTPUT);
             break;
     }
 

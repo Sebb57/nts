@@ -20,6 +20,7 @@
 #include "False.hpp"
 #include "Output.hpp"
 #include "And.hpp"
+#include "Nor.hpp"
 #include "Or.hpp"
 #include "Xor.hpp"
 #include "Logger.hpp"

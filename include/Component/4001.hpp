@@ -16,6 +16,7 @@
     #define _4001_N_PINS 14
     #define _4001_N_NOR 4
     #define _4001_VSS 7
+    #define _4001_VDD 14
 
     #define _4001_INPUT1_1 1
     #define _4001_INPUT1_2 2
@@ -35,6 +36,8 @@
 
 namespace nts {
     class FourNor : public nts::AComponent {
+        std::vector<std::unique_ptr<IComponent>> _nors;
+
         public:
             FourNor();
             ~FourNor() = default;
