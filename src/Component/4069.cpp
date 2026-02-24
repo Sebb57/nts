@@ -38,9 +38,6 @@ nts::Tristate nts::SixNot::compute(std::size_t pin)
         pin == _4069_INPUT5 ||
         pin == _4069_INPUT6)
         return getInputValue(this->pinLinks[pin - 1], this);
-    if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
-    this->_isProcessing = true;
 
     nts::Tristate res = nts::Tristate::Undefined;
 
@@ -65,14 +62,13 @@ nts::Tristate nts::SixNot::compute(std::size_t pin)
             break;
     }
 
-    this->_isProcessing = false;
     return res;
 }
 
 void nts::SixNot::simulate(std::size_t tick)
 {
     if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
+        return;
     if (this->lastComputedTick == tick)
         return;
 

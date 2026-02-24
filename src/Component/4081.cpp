@@ -42,12 +42,9 @@ nts::Tristate nts::FourAnd::compute(std::size_t pin)
         pin == _4081_INPUT4_1 ||
         pin == _4081_INPUT4_2)
         return getInputValue(this->pinLinks[pin - 1], this);
-    if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
 
     nts::Tristate res = nts::Tristate::Undefined;
 
-    this->_isProcessing = true;
     switch (pin) {
         case _4081_OUTPUT1:
             res = this->_ands[0]->compute(AND_OUTPUT);
@@ -63,14 +60,13 @@ nts::Tristate nts::FourAnd::compute(std::size_t pin)
             break;
     }
 
-    this->_isProcessing = false;
     return res;
 }
 
 void nts::FourAnd::simulate(std::size_t tick)
 {
     if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
+        return;
     if (this->lastComputedTick == tick)
         return;
 

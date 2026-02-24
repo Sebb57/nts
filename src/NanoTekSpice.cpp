@@ -51,8 +51,6 @@ nts::Tristate nts::getInputValue(std::vector<Link> pinLinks, const IComponent* c
     nts::Tristate tmp = nts::Tristate::Undefined;
 
     for (nts::Link link: pinLinks) {
-        if (&link.component == component)
-        throw InfiniteLoopException();
         if (dynamic_cast<nts::Output*>(&link.component))
             continue;
         tmp = link.component.compute(link.pin);
