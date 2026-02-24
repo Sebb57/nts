@@ -21,6 +21,12 @@ nts::Tristate nts::Clock::compute(std::size_t pin)
     return this->_state;
 }
 
+void nts::Clock::setState(nts::Tristate newState)
+{
+    this->_nextState = newState;
+    this->hasChanged = true;
+}
+
 void nts::Clock::simulate(std::size_t tick)
 {
     if (this->lastComputedTick == tick)
@@ -28,7 +34,8 @@ void nts::Clock::simulate(std::size_t tick)
 
     this->lastComputedTick = tick;
 
-    if (this->_state != this->_nextState) {
+    if (this->hasChanged) {
+        this->hasChanged = false;
         this->_state = this->_nextState;
         return;
     }
