@@ -23,7 +23,7 @@ namespace nts {
             Input();
             ~Input() = default;
             nts::Tristate compute(std::size_t pin) override;
-            void setState(nts::Tristate newState) {this->_nextState = newState;}
+            virtual void setState(nts::Tristate newState) {this->_nextState = newState;}
             void simulate(std::size_t tick) override {(void) tick; this->_state = this->_nextState;}
     };
     std::ostream& operator<<(std::ostream& s, Input& i);

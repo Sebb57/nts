@@ -16,9 +16,13 @@
 
 namespace nts{
     class Clock : public Input {
+        protected:
+            bool hasChanged = false;
+
         public:
             Clock();
             nts::Tristate compute(std::size_t pin) final;
+            void setState(nts::Tristate newState) override;
             void simulate(std::size_t tick) final;
     };
     std::ostream& operator<<(std::ostream& s, Clock& i);
