@@ -55,7 +55,7 @@ void nts::Counter::simulate(std::size_t tick)
 
     if (reset == nts::Tristate::True) {
         _counterState = 0;
-    } else if (_prevClock == nts::Tristate::True && clock == nts::Tristate::False) {
+    } else if (_prevClock == nts::Tristate::False && clock == nts::Tristate::True) {
         _counterState = (_counterState + 1) % 4096;
     }
     _prevClock = clock;
