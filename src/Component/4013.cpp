@@ -56,7 +56,7 @@ void nts::FlipFlop::simulate(std::size_t tick)
     if (this->lastComputedTick == tick)
         return;
 
-    std::size_t inputPins[] = { _4013_CLOCK1, _4013_CLOCK2, _4013_RESET1, _4013_RESET1,
+    std::size_t inputPins[] = { _4013_CLOCK1, _4013_CLOCK2, _4013_RESET1, _4013_RESET2,
                                 _4013_SET1, _4013_SET2, _4013_DATA1, _4013_DATA2 };
 
     this->_isProcessing = true;
