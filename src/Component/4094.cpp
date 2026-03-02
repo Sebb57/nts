@@ -57,7 +57,13 @@ void nts::ShiftRegister::simulate(std::size_t tick)
     if (this->lastComputedTick == tick)
         return;
 
+    std::size_t inputPins[] = { _4094_CLOCK, _4094_DATA };
+
     this->_isProcessing = true;
+    for (std::size_t inputPin: inputPins)
+        for (auto link: this->pinLinks[inputPin - 1])
+            link.component.simulate(tick);
+
     nts::Tristate clock = nts::getInputValue(this->pinLinks[_4094_CLOCK - 1], this);
     nts::Tristate data = nts::getInputValue(this->pinLinks[_4094_DATA - 1], this);
     nts::Tristate strobe = nts::getInputValue(this->pinLinks[_4094_STROBE - 1], this);
