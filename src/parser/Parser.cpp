@@ -114,6 +114,9 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
 
 void nts::Parser::parseConfigFile(std::string filePath, NanoTekSpice& nano)
 {
+    if (filePath.substr(filePath.find_last_of(".") + 1) != "nts")
+        throw nts::Parser::WrongExtensionException();
+
     std::ifstream file;
     std::string line;
 

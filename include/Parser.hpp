@@ -30,6 +30,11 @@ namespace nts {
                     virtual const char* what() const noexcept = 0;
             };
 
+            class WrongExtensionException : public ParserException {
+                public:
+                    const char* what() const noexcept override { return "The file extension has to be '.nts'"; }
+            };
+
             class NoChipsetsStatementException : public ParserException {
                 public:
                     const char* what() const noexcept override { return "'.chipsets:' has to be at the beginning of the configuration file"; }
