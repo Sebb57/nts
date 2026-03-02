@@ -65,7 +65,7 @@ void nts::Johnson::simulate(std::size_t tick)
     else if (enable == nts::Tristate::False && prevClock != nts::Tristate::True && clock == nts::Tristate::True)
         this->active = (this->active + 1) % 10;
     else if (enable == nts::Tristate::True && prevClock != nts::Tristate::False && clock == nts::Tristate::False)
-        this->active = (this->active + 1) % 10;
+        this->active = (this->active - 1) % 10;
     this->prevClock = clock;
 
     this->_isProcessing = false;
