@@ -91,7 +91,8 @@ void nts::Rom::simulate(std::size_t tick)
         return;
 
     std::size_t inputPins[] = { _2716_INPUTA0, _2716_INPUTA1, _2716_INPUTA2, _2716_INPUTA3, _2716_INPUTA4, _2716_INPUTA5,
-                                _2716_INPUTA6, _2716_INPUTA7, _2716_INPUTA8, _2716_INPUTA9, _2716_INPUTA10 };
+                                _2716_INPUTA6, _2716_INPUTA7, _2716_INPUTA8, _2716_INPUTA9, _2716_INPUTA10,
+                                _2716_INPUTCEB, _2716_INPUTOEB };
 
     this->_isProcessing = true;
     for (std::size_t inputPin: inputPins)
