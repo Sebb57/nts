@@ -38,6 +38,7 @@ add_library(core
     src/Component/4514.cpp
     src/Component/4801.cpp
     src/Component/4040.cpp
+    src/Component/4094.cpp
 )
 target_include_directories(core PUBLIC include include/Component)
 
