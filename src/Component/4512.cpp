@@ -26,10 +26,14 @@ nts::Tristate nts::Selector::compute(std::size_t pin)
     this->_isProcessing = true;
 
     nts::Tristate oeb = nts::getInputValue(this->pinLinks[_4512_INPUTOEB - 1], this);
-    nts::Tristate inhibit = nts::getInputValue(this->pinLinks[_4512_INPUT_INHIBIT - 1], this);
-    if (oeb || inhibit) {
+    if (oeb) {
         this->_isProcessing = false;
         return nts::Tristate::Undefined;
+    }
+    nts::Tristate inhibit = nts::getInputValue(this->pinLinks[_4512_INPUT_INHIBIT - 1], this);
+    if (inhibit) {
+        this->_isProcessing = false;
+        return nts::Tristate::False;
     }
 
     nts::Tristate a = nts::getInputValue(this->pinLinks[_4512_INPUTA - 1], this);
