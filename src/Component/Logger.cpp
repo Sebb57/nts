@@ -19,7 +19,7 @@ nts::Logger::Logger()
 void nts::Logger::simulate(std::size_t tick)
 {
     if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
+        return;
     if (this->lastComputedTick == tick)
         return;
     this->lastComputedTick = tick;

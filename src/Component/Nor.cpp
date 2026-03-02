@@ -35,7 +35,7 @@ nts::Tristate nts::Nor::compute(std::size_t pin)
 void nts::Nor::simulate(std::size_t tick)
 {
     if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
+        return;
     if (this->lastComputedTick == tick)
         return;
 

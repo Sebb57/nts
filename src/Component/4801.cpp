@@ -102,12 +102,13 @@ nts::Tristate nts::Ram::compute(std::size_t pin)
 void nts::Ram::simulate(std::size_t tick)
 {
     if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
+        return;
     if (this->lastComputedTick == tick)
         return;
 
-    std::size_t inputPins[] = { _4801_INPUTA0, _4801_INPUTA1, _4801_INPUTA2, _4801_INPUTA3,
-                                _4801_INPUTA4, _4801_INPUTA5, _4801_INPUTA6, _4801_INPUTA7,
+    std::size_t inputPins[] = { _4801_INPUTA0, _4801_INPUTA1, _4801_INPUTA2, _4801_INPUTA3, _4801_INPUTA4,
+                                _4801_INPUTA5, _4801_INPUTA6, _4801_INPUTA7, _4801_INPUTA8, _4801_INPUTA9,
+                                _4801_DQ0, _4801_DQ1, _4801_DQ2, _4801_DQ3, _4801_DQ4, _4801_DQ5, _4801_DQ6, _4801_DQ7,
                                 _4801_INPUTCEB, _4801_INPUTNC, _4801_INPUTOEB, _4801_INPUTWEB };
 
     this->_isProcessing = true;

@@ -83,7 +83,7 @@ nts::Tristate nts::Adder::compute(std::size_t pin)
 void nts::Adder::simulate(std::size_t tick)
 {
     if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
+        return;
     if (this->lastComputedTick == tick)
         return;
 

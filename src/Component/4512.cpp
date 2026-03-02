@@ -59,7 +59,7 @@ nts::Tristate nts::Selector::compute(std::size_t pin)
 void nts::Selector::simulate(std::size_t tick)
 {
     if (this->_isProcessing)
-        throw nts::InfiniteLoopException();
+        return;
     if (this->lastComputedTick == tick)
         return;
 
