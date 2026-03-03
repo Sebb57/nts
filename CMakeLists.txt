@@ -5,6 +5,18 @@ set(CMAKE_CXX_FLAGS_DEBUG "-ggdb3")
 
 project(nanotekspice)
 
+enable_testing()
+set(TEST_BUILD tests_nts_build)
+set(TEST_BIN tests_nts)
+include(FetchContent)
+FetchContent_Declare(
+  googletest
+  URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
+)
+# For Windows: Prevent overriding the parent project's compiler/linker settings
+set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+FetchContent_MakeAvailable(googletest)
+
 add_library(core
     src/NanoTekSpice.cpp
     src/AComponent.cpp
@@ -44,3 +56,13 @@ target_include_directories(core PUBLIC include include/Component)
 
 add_executable(${PROJECT_NAME} src/main.cpp)
 target_link_libraries(${PROJECT_NAME} PRIVATE core)
+
+add_executable(${TEST_BUILD} tests/test_nts.cpp)
+target_link_libraries(${TEST_BUILD} PRIVATE
+    core
+    gtest
+    gtest_main
+)
+target_compile_options(${TEST_BUILD} PRIVATE --coverage -O0 -g)
+target_link_options(${TEST_BUILD} PRIVATE --coverage)
+add_test(NAME ${TEST_BIN} COMMAND ${TEST_BUILD})
