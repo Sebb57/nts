@@ -82,12 +82,12 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
         line = ignoreComment(line);
         if (line.empty())
             continue;
-        if (line == LINKS_STATEMENT)
-            return;
-
         words = parseLine(line);
         if (words.empty())
             continue;
+        if (words[0] == LINKS_STATEMENT)
+            return;
+
         if (words.size() != 2) {
             std::cout<<line<<std::endl;
             throw BadArgumentNumber();
@@ -130,7 +130,7 @@ void nts::Parser::parseConfigFile(std::string filePath, NanoTekSpice& nano)
         words = parseLine(line);
         if (words.empty())
             continue;
-        if (line == CHIPSETS_STATEMENT)
+        if (words[0] == CHIPSETS_STATEMENT)
             break;
         else
             throw NoChipsetsStatementException();
