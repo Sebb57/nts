@@ -45,6 +45,8 @@ void nts::Parser::getLinks(std::ifstream& file, NanoTekSpice& nano)
             continue;
 
         words = parseLine(line);
+        if (words.empty())
+            continue;
         if (words.size() != 2)
             throw BadArgumentNumber();
 
@@ -84,10 +86,9 @@ void nts::Parser::getChipsets(std::ifstream& file, NanoTekSpice& nano)
             return;
 
         words = parseLine(line);
-        if (words.size() == 0)
+        if (words.empty())
             continue;
         if (words.size() != 2) {
-
             std::cout<<line<<std::endl;
             throw BadArgumentNumber();
         }
@@ -119,11 +120,15 @@ void nts::Parser::parseConfigFile(std::string filePath, NanoTekSpice& nano)
 
     std::ifstream file;
     std::string line;
+    std::vector<std::string> words;
 
     file.open(filePath);
     while (std::getline(file, line)) {
         line = ignoreComment(line);
         if (line.empty())
+            continue;
+        words = parseLine(line);
+        if (words.empty())
             continue;
         if (line == CHIPSETS_STATEMENT)
             break;
