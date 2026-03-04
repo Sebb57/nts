@@ -1,0 +1,13 @@
+# Basic wire, direct link input to output.
+#
+# INPUT ---> OUTPUT
+                  # test comments
+.chipsets:
+input in
+output out ######## toto
+########
+#     
+.links:
+in:1 out:1
+
+     ##   tata

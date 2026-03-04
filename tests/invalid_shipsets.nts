@@ -1,0 +1,10 @@
+# Basic wire, direct link input to output.
+#
+# INPUT ---> OUTPUT
+
+.chipsets:
+output out
+toto toto 
+
+.links:
+toto:1 out:1
