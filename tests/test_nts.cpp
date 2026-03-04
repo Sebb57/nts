@@ -1,10 +1,13 @@
 #include <gtest/gtest.h>
 #include "NanoTekSpice.hpp"
 
-TEST(NanoTekSpiceTest, BasicExecution)
+TEST(AdvancedTests, AdvancedFiles)
 {
-    EXPECT_EQ(nts::ntsBegin("../documentation/nts_single/4094_shift.nts"), SUCCESS);
+    EXPECT_EQ(nts::ntsBegin("../documentation/nts_advanced/and.nts"), SUCCESS);
+    EXPECT_EQ(nts::ntsBegin("../documentation/nts_advanced/and-or-not.nts"), SUCCESS);
+    EXPECT_EQ(nts::ntsBegin("../documentation/nts_advanced/altered-counter.nts"), SUCCESS);
 }
+
 TEST(ParserTest, InvalidFile)
 {
     EXPECT_EQ(nts::ntsBegin("invalid_file.nts"), FAILURE);

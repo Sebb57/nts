@@ -1,4 +1,5 @@
 #!/bin/bash
+cmake -B build -DTESTS=ON
 cmake --build build
 cd build
 ctest --output-on-failure
